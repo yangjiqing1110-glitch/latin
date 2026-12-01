@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拉丁语医学术语 · 抽认卡 Latin Medical Terminology</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --bg2:#eef1f9; --panel:#ffffff; --ink:#101828; --muted:#667085;
+    --line:#e4e7ee; --brand:#3f4ea8; --brand2:#6f7cf0; --ok:#12907a; --bad:#d2483f;
+    --shadow:0 18px 50px -22px rgba(22,32,74,.35);
+    --serif: "Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,"Georgia",serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#0e1116;--bg2:#131820;--panel:#171c24;--ink:#e8ecf4;--muted:#98a2b3;--line:#252c37;
+      --brand:#8e9bff;--brand2:#5a6bff;--shadow:0 18px 50px -22px rgba(0,0,0,.7);}
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink); background:
+      radial-gradient(1100px 600px at 12% -10%, rgba(111,124,240,.16), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(18,144,122,.12), transparent 55%),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+    min-height:100%;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:18px 18px 34px}
+
+  /* ---------- header ---------- */
+  header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:12px}
+  .brand h1{margin:0;font-size:21px;letter-spacing:.2px;
+    background:linear-gradient(92deg,var(--ink) 20%,var(--brand) 95%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .brand p{margin:3px 0 0;color:var(--muted);font-size:12px}
+  .badge{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:rgba(63,78,168,.1);
+    color:var(--brand);font-size:11px;font-weight:600;vertical-align:middle}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap}
+  button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel);
+    padding:8px 13px;border-radius:11px;transition:.16s;display:inline-flex;gap:7px;align-items:center}
+  button:hover{border-color:var(--brand2);transform:translateY(-1px)}
+  button:active{transform:translateY(0)}
+  button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  button.ghost{background:transparent}
+  .kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;color:var(--muted);border:1px solid var(--line);
+    border-radius:5px;padding:0 4px;margin-left:2px}
+  button.on .kbd{color:#dfe3ff;border-color:rgba(255,255,255,.35)}
+
+  /* ---------- decks ---------- */
+  .decks{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+  .deck{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);
+    background:var(--panel);font-size:13.5px;cursor:pointer;user-select:none;transition:.15s}
+  .deck .cnt{font-size:11px;color:var(--muted)}
+  .deck[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 8px 20px -12px var(--brand)}
+  .deck[aria-pressed="true"] .cnt{color:#dfe3ff}
+
+  /* ---------- progress ---------- */
+  .bar{height:7px;border-radius:99px;background:var(--line);overflow:hidden;margin:2px 0 16px}
+  .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand2),var(--ok));transition:width .3s}
+
+  /* ---------- stage ---------- */
+  .stage{display:grid;grid-template-columns:1fr;gap:14px}
+  .meta{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted)}
+  .meta b{color:var(--ink);font-weight:600}
+  .tag{display:inline-block;padding:2px 9px;border-radius:999px;background:rgba(111,124,240,.12);color:var(--brand);
+    font-size:11.5px;font-weight:600}
+
+  .card{perspective:1600px;height:min(40vh,330px);min-height:230px;cursor:pointer;outline:none;
+    filter:drop-shadow(0 26px 40px rgba(30,40,90,.12))}
+  .inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.8,.3,1)}
+  .card.flip .inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;
+    background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);padding:26px 26px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:auto}
+  .face.back{transform:rotateY(180deg)}
+  .word{font-family:var(--serif);font-size:clamp(27px,4.6vw,48px);line-height:1.15;letter-spacing:.3px;
+    overflow-wrap:anywhere;max-width:100%}
+  .word.zh{font-family:inherit;font-weight:700;font-size:clamp(24px,3.8vw,38px)}
+  .en{margin-top:12px;font-size:clamp(15px,1.9vw,19px);color:var(--muted);max-width:44ch;line-height:1.45}
+  .note{margin-top:16px;font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px;max-width:52ch;line-height:1.5}
+  .hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:11.5px;color:var(--muted);opacity:.75}
+  .face .gchip{position:absolute;top:14px;left:16px;font-size:11px;color:var(--muted);letter-spacing:.3px}
+  .face .flag{position:absolute;top:14px;right:16px;font-size:11.5px;font-weight:700}
+  .flag.y{color:var(--ok)} .flag.n{color:var(--bad)}
+  .said{position:absolute;bottom:12px;right:16px;font-size:11.5px;color:var(--brand)}
+
+  .controls{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:10px}
+  .controls button{justify-content:center;padding:11px 10px;font-weight:600}
+  .grade{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:9px}
+  .grade button{justify-content:center;padding:11px;font-weight:600}
+  #btnKnown{background:rgba(18,144,122,.1);border-color:rgba(18,144,122,.35);color:var(--ok)}
+  #btnAgain{background:rgba(210,72,63,.08);border-color:rgba(210,72,63,.3);color:var(--bad)}
+  #btnKnown:hover{background:rgba(18,144,122,.18)}
+  #btnAgain:hover{background:rgba(210,72,63,.15)}
+
+  .foot{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+    font-size:12.5px;color:var(--muted)}
+  .foot .right{display:flex;gap:8px;flex-wrap:wrap}
+
+  /* ---------- list view ---------- */
+  .tablewrap{display:none;margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .tablewrap.show{display:block}
+  .tabletop{display:flex;gap:10px;padding:12px;border-bottom:1px solid var(--line);align-items:center;flex-wrap:wrap}
+  .tabletop input{flex:1;min-width:180px;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);
+    border-radius:10px;padding:8px 12px;outline:none}
+  .tabletop input:focus{border-color:var(--brand2)}
+  .scroll{max-height:52vh;overflow:auto}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{position:sticky;top:0;background:var(--panel);font-size:12px;color:var(--muted);font-weight:600;z-index:1}
+  td.la{font-family:var(--serif);font-size:14.5px}
+  tr.known td.la{color:var(--ok)}
+  tbody tr:hover{background:rgba(111,124,240,.06)}
+  .empty{padding:30px;text-align:center;color:var(--muted);font-size:13.5px}
+
+  @media (max-width:640px){
+    .wrap{padding:16px 12px 40px}
+    .brand h1{font-size:19px}
+    .card{height:min(46vh,340px);min-height:260px}
+    .face{padding:24px 18px}
+    .controls{grid-template-columns:1fr 1fr 1fr}
+    .controls button{padding:11px 6px;font-size:13px}
+  }
+
+  /* ---------- requirements dialog ---------- */
+  dialog{border:none;border-radius:18px;padding:0;max-width:640px;width:calc(100% - 32px);
+    background:var(--panel);color:var(--ink);box-shadow:0 30px 80px -30px rgba(0,0,0,.55)}
+  dialog::backdrop{background:rgba(10,14,24,.55);backdrop-filter:blur(2px)}
+  .dlgHead{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+  .dlgHead h2{margin:0;font-size:16.5px}
+  .dlgBody{padding:6px 20px 22px;font-size:13.5px;line-height:1.72;max-height:70vh;overflow:auto}
+  .dlgBody h3{font-size:13px;margin:16px 0 6px;color:var(--brand);letter-spacing:.4px;text-transform:uppercase}
+  .dlgBody ul{margin:0;padding-left:18px}
+  .dlgBody li{margin:2px 0}
+  .dlgBody .muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <h1>拉丁语医学术语 <span class="badge">抽认卡</span></h1>
+      <p>Latin Based Medical Terminology · Szegedi Tudományegyetem · 2025/26 第 2 学期 · 范围：<b>2nd MTO（期末）</b></p>
+    </div>
+    <div class="toolbar">
+      <button id="btnSwap" title="互换正反面 (R)">⇄ 正面：拉丁</button>
+      <button id="btnShuffle" title="乱序 (S)">🔀 乱序</button>
+      <button id="btnOnlyNew" title="只练还没记住的 (F)">🎯 只练未掌握</button>
+      <button id="btnList" class="ghost" title="表格浏览 (L)">☰ 列表</button>
+      <button id="btnReq" class="ghost" title="课程要求与考试信息">ℹ 要求</button>
+    </div>
+  </header>
+
+  <nav class="decks" id="decks"></nav>
+
+  <div class="bar"><i id="bar"></i></div>
+
+  <div class="stage">
+    <div class="meta">
+      <div><b id="counter">1 / 0</b> <span id="scope"></span></div>
+      <div id="stats"></div>
+    </div>
+
+    <div class="card" id="card" tabindex="0" aria-label="抽认卡">
+      <div class="inner">
+        <div class="face front">
+          <span class="gchip" id="frontGroup"></span>
+          <span class="flag" id="frontFlag"></span>
+          <div class="word" id="frontWord"></div>
+          <div class="en" id="frontEn"></div>
+          <span class="said" id="frontSaid"></span>
+          <div class="hint">点卡片 / 空格 翻面</div>
+        </div>
+        <div class="face back">
+          <span class="gchip" id="backGroup"></span>
+          <span class="flag" id="backFlag"></span>
+          <div class="word" id="backWord"></div>
+          <div class="en" id="backEn"></div>
+          <div class="note" id="backNote" hidden></div>
+          <span class="said" id="backSaid"></span>
+          <div class="hint">再点一次 回到正面</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="btnPrev" title="上一张 (←)">← 上一张</button>
+      <button id="btnFlip" title="翻面 (空格)">翻面</button>
+      <button id="btnNext" title="下一张 (→)">下一张 →</button>
+    </div>
+    <div class="grade">
+      <button id="btnAgain" title="还没记住 (1)">✗ 还没记住 <span class="kbd">1</span></button>
+      <button id="btnKnown" title="记住了 (2)">✓ 记住了 <span class="kbd">2</span></button>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div id="groupFilterWrap">分组：<select id="groupFilter"></select></div>
+    <div class="right">
+      <button id="btnSpeak" class="ghost" title="朗读 (P)">🔊 朗读</button>
+      <button id="btnReset" class="ghost">↺ 清空进度</button>
+    </div>
+  </div>
+
+  <div class="tablewrap" id="tablewrap">
+    <div class="tabletop">
+      <input id="search" placeholder="搜索拉丁语 / 中文 / 英文…">
+      <span id="tableCount" style="font-size:12.5px;color:var(--muted)"></span>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th style="width:34%">拉丁语</th><th style="width:26%">中文</th><th style="width:28%">English</th><th style="width:12%">分组</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<dialog id="dlgReq">
+  <div class="dlgHead">
+    <h2>课程要求与考试信息 · 2025/26 第 2 学期</h2>
+    <button id="dlgClose" class="ghost" style="padding:6px 10px">✕</button>
+  </div>
+  <div class="dlgBody">
+    <p class="muted" style="margin-top:10px">Latin Based Medical Terminology II（AOK-OAK072），授课：KRUTÁK Anita Olga 博士</p>
+
+    <h3>成绩与出勤</h3>
+    <ul>
+      <li>课程为 <b>通过 / 不通过</b>（end-semester signature），需要两次笔试 + 出勤。</li>
+      <li>两次笔试必须<b>各自 ≥ 61%</b>（0–60% 不合格）。</li>
+      <li>出勤是强制的；缺席不超过总课时的 25%（<b>最多 3 次</b>）无需证明。超过 3 次 → 不给签名，须下学年重修。</li>
+      <li>迟到 &gt;15 分钟 = 1 次缺席；3 次迟到 1–15 分钟 = 1 次缺席。缺勤由老师在 Coospace 目录中记录。</li>
+    </ul>
+
+    <h3>两次考试</h3>
+    <ul>
+      <li><b>1st MTO</b>：第 7 周（3 月 23–27 日），上课时间、纸质试题。</li>
+      <li><b>期末（Final Exam）</b>：第 14 周（5 月 11–15 日），大学图书馆一楼机房，Coospace 机考，<b>60 分钟</b>；考场提供变格表与词尾表，只带笔。</li>
+      <li>考试范围 = 本学期在 Coospace 上发布过的全部材料。</li>
+      <li>缺席任何一次考试 → 不给签名（仅 3 天内提交正式病假可补考）。</li>
+      <li>不合格有两次补考：第一次补考在考试期内（需在 Neptun 报名），第二次补考仅限第一次补考失败者。</li>
+    </ul>
+
+    <h3>1st MTO 范围</h3>
+    <ul>
+      <li>解剖术语：心脏、消化系统（附图的术语表）</li>
+      <li>临床术语：希腊词素——腹部器官、胸部（书 pp.138–139）；希腊–拉丁对应词（pp.168–170）</li>
+      <li>语法：第 1 学期全部语法（五个变格、名词、形容词、一致规则）、介词、i-词干、宾格与夺格（单复数）、复杂短语互译</li>
+      <li>通用词汇：Coospace 上的必背词表</li>
+    </ul>
+
+    <h3>2nd MTO（期末）范围</h3>
+    <ul>
+      <li>解剖术语：泌尿系统、男女生殖器官、内分泌系统</li>
+      <li>临床术语：书 pp.140–142（生殖器希腊词素、通用前缀 a-/hypo-/pan- 等、后缀 -sclerosis/-necrosis 等）、希腊–拉丁对应（pp.168–170）</li>
+      <li>语法：1st MTO 全部语法 + 英译拉、拉译英、病理文本翻译</li>
+      <li>通用词汇：Coospace 上的必背词表</li>
+      <li>处方：书 pp.106–108 的处方用语 + 其他表达，拉丁语数字 1–23，处方互译</li>
+    </ul>
+
+    <p class="muted" style="margin-top:16px">资料来源：SZTE Coospace 场景「Latin Based Medical Terminology II.」中的
+      Requirements_Exam information、1st/2nd MTO Topics 与 Vocab lists 三个 PDF。本页 <b id="dlgCount"></b> 张卡片由这些 PDF 整理而成，当前只收录 <b>2nd MTO（期末）</b> 范围。</p>
+  </div>
+</dialog>
+
+<script>
+const DATA = [{"la":"aegrotus, -i m","en":"sick man, patient","zh":"病人","g":"名词 · 不规则词尾","deck":"gen"},{"la":"arcus, -us m","en":"arch","zh":"弓","g":"名词 · 不规则词尾","deck":"gen"},{"la":"auris, -is f","en":"ear","zh":"耳","g":"名词 · 不规则词尾","deck":"gen"},{"la":"canalis, -is m","en":"canal, channel","zh":"管，管道","g":"名词 · 不规则词尾","deck":"gen"},{"la":"caput, -itis n","en":"head","zh":"头","g":"名词 · 不规则词尾","deck":"gen"},{"la":"cartilago, -ginis f","en":"cartilage","zh":"软骨","g":"名词 · 不规则词尾","deck":"gen"},{"la":"cor, cordis n","en":"heart","zh":"心","g":"名词 · 不规则词尾","deck":"gen"},{"la":"corpus, -oris n","en":"body","zh":"体，身体","g":"名词 · 不规则词尾","deck":"gen"},{"la":"crus, cruris n","en":"shaft, lower part of the leg","zh":"小腿，胫","g":"名词 · 不规则词尾","deck":"gen"},{"la":"cubitus, -i m","en":"cubit, elbow","zh":"肘","g":"名词 · 不规则词尾","deck":"gen"},{"la":"cutis, -is f","en":"skin","zh":"皮肤","g":"名词 · 不规则词尾","deck":"gen"},{"la":"dens, -ntis m","en":"tooth","zh":"牙","g":"名词 · 不规则词尾","deck":"gen"},{"la":"dies, diei m/f","en":"day","zh":"日，天","g":"名词 · 不规则词尾","deck":"gen"},{"la":"digitus, -i m","en":"finger, toe, digit","zh":"指，趾","g":"名词 · 不规则词尾","deck":"gen"},{"la":"femur, -oris n","en":"femur","zh":"股骨","g":"名词 · 不规则词尾","deck":"gen"},{"la":"forma, -ae f","en":"form, shape","zh":"形状，形态","g":"名词 · 不规则词尾","deck":"gen"},{"la":"frons, -ntis f","en":"forehead","zh":"额","g":"名词 · 不规则词尾","deck":"gen"},{"la":"genus, -eris n","en":"gender, type","zh":"种类，类型","g":"名词 · 不规则词尾","deck":"gen"},{"la":"gradus, -us m","en":"grade","zh":"等级，度","g":"名词 · 不规则词尾","deck":"gen"},{"la":"hepar, -atis n","en":"liver","zh":"肝","g":"名词 · 不规则词尾","deck":"gen"},{"la":"inguen, -inis n","en":"groin, inguinal region","zh":"腹股沟","g":"名词 · 不规则词尾","deck":"gen"},{"la":"latus, -eris n","en":"side","zh":"侧，旁","g":"名词 · 不规则词尾","deck":"gen"},{"la":"lien, lienis m","en":"spleen","zh":"脾","g":"名词 · 不规则词尾","deck":"gen"},{"la":"mamma, -ae f","en":"mamma, female breast","zh":"乳房","g":"名词 · 不规则词尾","deck":"gen"},{"la":"manus, -us f","en":"hand","zh":"手","g":"名词 · 不规则词尾","deck":"gen"},{"la":"mens, mentis f","en":"intellect, mind","zh":"智力，精神","g":"名词 · 不规则词尾","deck":"gen"},{"la":"mensis, -is m","en":"month","zh":"月","g":"名词 · 不规则词尾","deck":"gen"},{"la":"metatarsus, -i m","en":"metatarsus (part of the foot)","zh":"跖骨部","g":"名词 · 不规则词尾","deck":"gen"},{"la":"mors, mortis f","en":"death","zh":"死亡","g":"名词 · 不规则词尾","deck":"gen"},{"la":"nasus, -i m","en":"nose","zh":"鼻","g":"名词 · 不规则词尾","deck":"gen"},{"la":"occiput, -itis n","en":"back of the head","zh":"枕部，后脑","g":"名词 · 不规则词尾","deck":"gen"},{"la":"opus, operis n","en":"piece of work","zh":"工作，作品","g":"名词 · 不规则词尾","deck":"gen"},{"la":"os, oris n","en":"mouth","zh":"口","g":"名词 · 不规则词尾","deck":"gen"},{"la":"os, ossis n","en":"bone","zh":"骨","g":"名词 · 不规则词尾","deck":"gen"},{"la":"pancreas, -atis n","en":"pancreas","zh":"胰","g":"名词 · 不规则词尾","deck":"gen"},{"la":"paries, -etis m","en":"wall","zh":"壁","g":"名词 · 不规则词尾","deck":"gen"},{"la":"pars, partis f","en":"part","zh":"部分","g":"名词 · 不规则词尾","deck":"gen"},{"la":"pectus, -toris n","en":"breast","zh":"胸","g":"名词 · 不规则词尾","deck":"gen"},{"la":"pelvis, -is f","en":"pelvis","zh":"骨盆","g":"名词 · 不规则词尾","deck":"gen"},{"la":"pes, pedis m","en":"foot","zh":"足","g":"名词 · 不规则词尾","deck":"gen"},{"la":"phalanx, -ngis f","en":"phalanx (part of the finger)","zh":"指骨，趾骨","g":"名词 · 不规则词尾","deck":"gen"},{"la":"pulmo, -onis m","en":"lung","zh":"肺","g":"名词 · 不规则词尾","deck":"gen"},{"la":"pulvis, -eris n","en":"powder","zh":"粉，粉末","g":"名词 · 不规则词尾","deck":"gen"},{"la":"pus, puris n","en":"pus","zh":"脓","g":"名词 · 不规则词尾","deck":"gen"},{"la":"ren, renis m","en":"kidney","zh":"肾","g":"名词 · 不规则词尾","deck":"gen"},{"la":"res, rei f","en":"thing","zh":"事物，事情","g":"名词 · 不规则词尾","deck":"gen"},{"la":"sanguis, -inis m","en":"blood","zh":"血","g":"名词 · 不规则词尾","deck":"gen"},{"la":"sinus, -us m","en":"sinus","zh":"窦","g":"名词 · 不规则词尾","deck":"gen"},{"la":"tarsus, -i m","en":"tarsus (posterior part of the foot)","zh":"跗骨部","g":"名词 · 不规则词尾","deck":"gen"},{"la":"tempus, -oris n","en":"time, temple","zh":"时间；颞部","g":"名词 · 不规则词尾","deck":"gen"},{"la":"tendo, -inis f","en":"tendon, sinew","zh":"腱","g":"名词 · 不规则词尾","deck":"gen"},{"la":"thorax, -cis m","en":"chest, thorax","zh":"胸，胸廓","g":"名词 · 不规则词尾","deck":"gen"},{"la":"tuber, -eris n","en":"swelling, small tuber","zh":"结节，隆起","g":"名词 · 不规则词尾","deck":"gen"},{"la":"ulcus, ulceris n","en":"ulcer","zh":"溃疡","g":"名词 · 不规则词尾","deck":"gen"},{"la":"vas, vasis n","en":"vessel","zh":"血管，管","g":"名词 · 不规则词尾","deck":"gen"},{"la":"vulnus, -eris n","en":"injury, wound","zh":"创伤，伤口","g":"名词 · 不规则词尾","deck":"gen"},{"la":"abdomen, -inis n","en":"abdomen, stomach","zh":"腹","g":"名词 · 典型词尾","deck":"gen"},{"la":"acromion, -ii n","en":"tip of the shoulder","zh":"肩峰","g":"名词 · 典型词尾","deck":"gen"},{"la":"ala, -ae f","en":"wing","zh":"翼","g":"名词 · 典型词尾","deck":"gen"},{"la":"ampulla, -ae f","en":"ampoule","zh":"安瓿","g":"名词 · 典型词尾","deck":"gen"},{"la":"amputatio, -ionis f","en":"amputation","zh":"截肢术","g":"名词 · 典型词尾","deck":"gen"},{"la":"anaesthesia, -ae f","en":"anesthesia","zh":"麻醉；感觉缺失","g":"名词 · 典型词尾","deck":"gen"},{"la":"angulus, -i m","en":"angle","zh":"角","g":"名词 · 典型词尾","deck":"gen"},{"la":"antebrachium, -ii n","en":"forearm","zh":"前臂","g":"名词 · 典型词尾","deck":"gen"},{"la":"aorta, -ae f","en":"aorta","zh":"主动脉","g":"名词 · 典型词尾","deck":"gen"},{"la":"apex, -icis m","en":"apex, top","zh":"尖，顶","g":"名词 · 典型词尾","deck":"gen"},{"la":"appendicitis, -itidis f","en":"inflammation of the vermiform appendix","zh":"阑尾炎","g":"名词 · 典型词尾","deck":"gen"},{"la":"appendix, -icis f","en":"appendix","zh":"阑尾；附件","g":"名词 · 典型词尾","deck":"gen"},{"la":"applicatio, -ionis f","en":"application","zh":"应用，敷用","g":"名词 · 典型词尾","deck":"gen"},{"la":"arteria, -ae f","en":"artery","zh":"动脉","g":"名词 · 典型词尾","deck":"gen"},{"la":"articulatio, -ionis f","en":"articulation, joint","zh":"关节","g":"名词 · 典型词尾","deck":"gen"},{"la":"axilla, -ae f","en":"armpit","zh":"腋窝","g":"名词 · 典型词尾","deck":"gen"},{"la":"basis, -is f","en":"base, ground, basic part","zh":"底，基底","g":"名词 · 典型词尾","deck":"gen"},{"la":"brachium, -ii n","en":"upper arm","zh":"上臂","g":"名词 · 典型词尾","deck":"gen"},{"la":"bronchitis, -itidis f","en":"inflammation of the bronchi","zh":"支气管炎","g":"名词 · 典型词尾","deck":"gen"},{"la":"bronchus, -i m","en":"bronchus","zh":"支气管","g":"名词 · 典型词尾","deck":"gen"},{"la":"bucca, -ae f","en":"cheek","zh":"颊","g":"名词 · 典型词尾","deck":"gen"},{"la":"bulbus, -i m","en":"bulb, swelling","zh":"球，延髓","g":"名词 · 典型词尾","deck":"gen"},{"la":"bursitis, -itidis f","en":"inflammation of a bursa","zh":"滑囊炎","g":"名词 · 典型词尾","deck":"gen"},{"la":"calcaneus, -i m","en":"heel bone, tarsal bone","zh":"跟骨","g":"名词 · 典型词尾","deck":"gen"},{"la":"carcinoma, -matis n","en":"carcinoma, type of cancer","zh":"癌，癌瘤","g":"名词 · 典型词尾","deck":"gen"},{"la":"cavum, -i n","en":"cave, cavity, groove","zh":"腔，洞","g":"名词 · 典型词尾","deck":"gen"},{"la":"cellula, -ae f","en":"small cell","zh":"细胞","g":"名词 · 典型词尾","deck":"gen"},{"la":"cerebrum, -i n","en":"cerebrum, brain","zh":"大脑","g":"名词 · 典型词尾","deck":"gen"},{"la":"cervix, -icis f","en":"neck","zh":"颈","g":"名词 · 典型词尾","deck":"gen"},{"la":"chorda, -ae f","en":"chorda, tendon, nerve","zh":"索，腱","g":"名词 · 典型词尾","deck":"gen"},{"la":"clavicula, -ae f","en":"clavicle","zh":"锁骨","g":"名词 · 典型词尾","deck":"gen"},{"la":"coitus, -us m","en":"sexual intercourse","zh":"性交","g":"名词 · 典型词尾","deck":"gen"},{"la":"collum, -i n","en":"neck","zh":"颈","g":"名词 · 典型词尾","deck":"gen"},{"la":"colon, -i n","en":"colon (main part of the large intestine)","zh":"结肠","g":"名词 · 典型词尾","deck":"gen"},{"la":"color, -oris m","en":"colour","zh":"颜色","g":"名词 · 典型词尾","deck":"gen"},{"la":"concha, -ae f","en":"shell","zh":"甲，贝壳","g":"名词 · 典型词尾","deck":"gen"},{"la":"contractio, -ionis f","en":"contraction","zh":"收缩","g":"名词 · 典型词尾","deck":"gen"},{"la":"contusio, -ionis f","en":"bruise, contusion","zh":"挫伤","g":"名词 · 典型词尾","deck":"gen"},{"la":"cornu, -us n","en":"horn","zh":"角","g":"名词 · 典型词尾","deck":"gen"},{"la":"cortex, -icis m","en":"bark, outer layer of an organ","zh":"皮质，皮层","g":"名词 · 典型词尾","deck":"gen"},{"la":"costa, -ae f","en":"rib","zh":"肋","g":"名词 · 典型词尾","deck":"gen"},{"la":"coxa, -ae f","en":"ilium, hip, coxa","zh":"髋，髂","g":"名词 · 典型词尾","deck":"gen"},{"la":"cranium, -ii n","en":"skull, cranium","zh":"颅","g":"名词 · 典型词尾","deck":"gen"},{"la":"cura, -ae f","en":"cure, treatment","zh":"治疗，疗法","g":"名词 · 典型词尾","deck":"gen"},{"la":"diagnosis, -is f","en":"diagnosis","zh":"诊断","g":"名词 · 典型词尾","deck":"gen"},{"la":"diaphragma, -matis n","en":"diaphragm","zh":"膈","g":"名词 · 典型词尾","deck":"gen"},{"la":"discus, -i m","en":"disc","zh":"盘，椎间盘","g":"名词 · 典型词尾","deck":"gen"},{"la":"dislocatio, -ionis f","en":"dislocation, displacing","zh":"脱位","g":"名词 · 典型词尾","deck":"gen"},{"la":"distorsio, -ionis f","en":"distorsion","zh":"扭伤","g":"名词 · 典型词尾","deck":"gen"},{"la":"dolor, -oris m","en":"pain","zh":"疼痛","g":"名词 · 典型词尾","deck":"gen"},{"la":"dorsum, -i n","en":"back","zh":"背","g":"名词 · 典型词尾","deck":"gen"},{"la":"ductus, -us m","en":"duct, channel","zh":"导管","g":"名词 · 典型词尾","deck":"gen"},{"la":"extensor, -oris m","en":"extensor (extending muscle)","zh":"伸肌","g":"名词 · 典型词尾","deck":"gen"},{"la":"extractio, -ionis f","en":"extraction","zh":"提取，拔出","g":"名词 · 典型词尾","deck":"gen"},{"la":"exstirpatio, -ionis f","en":"extirpation, total removal","zh":"摘除，根除","g":"名词 · 典型词尾","deck":"gen"},{"la":"extremitas, -tatis f","en":"limb","zh":"肢，端","g":"名词 · 典型词尾","deck":"gen"},{"la":"facies, -ei f","en":"face, surface","zh":"面，表面","g":"名词 · 典型词尾","deck":"gen"},{"la":"fascia, -ae f","en":"band, bandage, bundle, fascia","zh":"筋膜，带","g":"名词 · 典型词尾","deck":"gen"},{"la":"ferrum, -i n","en":"iron","zh":"铁","g":"名词 · 典型词尾","deck":"gen"},{"la":"fibula, -ae f","en":"fibula","zh":"腓骨","g":"名词 · 典型词尾","deck":"gen"},{"la":"fissura, -ae f","en":"fissure, layer","zh":"裂，裂缝","g":"名词 · 典型词尾","deck":"gen"},{"la":"flexor, -oris m","en":"flexor (flexing muscle)","zh":"屈肌","g":"名词 · 典型词尾","deck":"gen"},{"la":"foramen, -minis n","en":"foramen, opening","zh":"孔","g":"名词 · 典型词尾","deck":"gen"},{"la":"fossa, -ae f","en":"depression, ditch, trench","zh":"窝，凹","g":"名词 · 典型词尾","deck":"gen"},{"la":"fovea, -ae f","en":"fovea, pit, depression","zh":"凹，小窝","g":"名词 · 典型词尾","deck":"gen"},{"la":"fractura, -ae f","en":"fracture","zh":"骨折","g":"名词 · 典型词尾","deck":"gen"},{"la":"functio, -ionis f","en":"function","zh":"功能","g":"名词 · 典型词尾","deck":"gen"},{"la":"genu, -us n","en":"knee","zh":"膝","g":"名词 · 典型词尾","deck":"gen"},{"la":"glandula, -ae f","en":"gland","zh":"腺","g":"名词 · 典型词尾","deck":"gen"},{"la":"globus, -i m","en":"globe, sphere","zh":"球","g":"名词 · 典型词尾","deck":"gen"},{"la":"glucosum, -i n","en":"glucose","zh":"葡萄糖","g":"名词 · 典型词尾","deck":"gen"},{"la":"gluteus, -i m","en":"buttocks","zh":"臀","g":"名词 · 典型词尾","deck":"gen"},{"la":"haematoma, -matis n","en":"hematoma","zh":"血肿","g":"名词 · 典型词尾","deck":"gen"},{"la":"hemisphaerium, -ii n","en":"hemisphere","zh":"半球","g":"名词 · 典型词尾","deck":"gen"},{"la":"hepatitis, -idis f","en":"hepatitis, inflammation of the liver","zh":"肝炎","g":"名词 · 典型词尾","deck":"gen"},{"la":"hiatus, -us m","en":"opening, cleft, passage","zh":"裂孔，开口","g":"名词 · 典型词尾","deck":"gen"},{"la":"humerus, -i m","en":"humerus","zh":"肱骨","g":"名词 · 典型词尾","deck":"gen"},{"la":"infans, infantis m/f","en":"baby, small child","zh":"婴儿，幼儿","g":"名词 · 典型词尾","deck":"gen"},{"la":"infarctus, -us m","en":"infarction","zh":"梗死","g":"名词 · 典型词尾","deck":"gen"},{"la":"infectio, -ionis f","en":"infection","zh":"感染","g":"名词 · 典型词尾","deck":"gen"},{"la":"inflammatio, -ionis f","en":"inflammation","zh":"炎症","g":"名词 · 典型词尾","deck":"gen"},{"la":"inhalatio, -ionis f","en":"inhalation","zh":"吸入","g":"名词 · 典型词尾","deck":"gen"},{"la":"injectio, -ionis f","en":"injection","zh":"注射","g":"名词 · 典型词尾","deck":"gen"},{"la":"intestinum, -i n","en":"intestine","zh":"肠","g":"名词 · 典型词尾","deck":"gen"},{"la":"laesio, -ionis f","en":"lesion, wound, injury","zh":"损伤，病灶","g":"名词 · 典型词尾","deck":"gen"},{"la":"ligamentum, -i n","en":"ligament","zh":"韧带","g":"名词 · 典型词尾","deck":"gen"},{"la":"linea, -ae f","en":"line","zh":"线","g":"名词 · 典型词尾","deck":"gen"},{"la":"lingua, -ae f","en":"language, tongue","zh":"舌；语言","g":"名词 · 典型词尾","deck":"gen"},{"la":"liquidum, -i n","en":"liquid","zh":"液体","g":"名词 · 典型词尾","deck":"gen"},{"la":"lobus, -i m","en":"lobe","zh":"叶","g":"名词 · 典型词尾","deck":"gen"},{"la":"longitudo, -tudinis f","en":"longitude","zh":"长度","g":"名词 · 典型词尾","deck":"gen"},{"la":"luxatio, -ionis f","en":"dislocation","zh":"脱位","g":"名词 · 典型词尾","deck":"gen"},{"la":"lympha, -ae f","en":"lymph","zh":"淋巴","g":"名词 · 典型词尾","deck":"gen"},{"la":"macula, -ae f","en":"blemish, macula","zh":"斑，斑点","g":"名词 · 典型词尾","deck":"gen"},{"la":"magnitudo, -tudinis f","en":"magnitude","zh":"大小，量","g":"名词 · 典型词尾","deck":"gen"},{"la":"malleolus, -i m","en":"small hammer bone, ankle","zh":"踝","g":"名词 · 典型词尾","deck":"gen"},{"la":"mandibula, -ae f","en":"mandible","zh":"下颌骨","g":"名词 · 典型词尾","deck":"gen"},{"la":"meatus, -us m","en":"passage","zh":"道，口","g":"名词 · 典型词尾","deck":"gen"},{"la":"medicina, -ae f","en":"medicine","zh":"医学，药物","g":"名词 · 典型词尾","deck":"gen"},{"la":"medulla, -ae f","en":"marrow","zh":"髓","g":"名词 · 典型词尾","deck":"gen"},{"la":"membrum, -i n","en":"limb, member","zh":"肢，肢体","g":"名词 · 典型词尾","deck":"gen"},{"la":"mensura, -ae f","en":"size","zh":"大小，量度","g":"名词 · 典型词尾","deck":"gen"},{"la":"metastasis, -is f","en":"metastasis","zh":"转移","g":"名词 · 典型词尾","deck":"gen"},{"la":"morbus, -i m","en":"disease","zh":"疾病","g":"名词 · 典型词尾","deck":"gen"},{"la":"musculus, -i m","en":"muscle","zh":"肌","g":"名词 · 典型词尾","deck":"gen"},{"la":"neoplasma, -matis n","en":"neoplasm","zh":"肿瘤，新生物","g":"名词 · 典型词尾","deck":"gen"},{"la":"nervus, -i m","en":"nerve","zh":"神经","g":"名词 · 典型词尾","deck":"gen"},{"la":"nodus, -i m","en":"node","zh":"结，结节","g":"名词 · 典型词尾","deck":"gen"},{"la":"nomen, -inis n","en":"name","zh":"名字，名称","g":"名词 · 典型词尾","deck":"gen"},{"la":"obitus, -us m","en":"death","zh":"死亡，去世","g":"名词 · 典型词尾","deck":"gen"},{"la":"oculus, -i m","en":"eye","zh":"眼","g":"名词 · 典型词尾","deck":"gen"},{"la":"oedema, -matis n","en":"edema, tissue with fluid","zh":"水肿","g":"名词 · 典型词尾","deck":"gen"},{"la":"operatio, -ionis f","en":"operation","zh":"手术","g":"名词 · 典型词尾","deck":"gen"},{"la":"organismus, -i m","en":"organism","zh":"机体，生物体","g":"名词 · 典型词尾","deck":"gen"},{"la":"organum, -i n","en":"organ","zh":"器官","g":"名词 · 典型词尾","deck":"gen"},{"la":"osteoma, -matis n","en":"osteoma, tumor of the bone","zh":"骨瘤","g":"名词 · 典型词尾","deck":"gen"},{"la":"palatum, -i n","en":"roof of mouth, palate","zh":"腭","g":"名词 · 典型词尾","deck":"gen"},{"la":"parvulus, -i m","en":"small child, baby","zh":"小孩，幼儿","g":"名词 · 典型词尾","deck":"gen"},{"la":"patella, -ae f","en":"knee-cap","zh":"髌骨","g":"名词 · 典型词尾","deck":"gen"},{"la":"pilula, -ae f","en":"pill","zh":"丸剂","g":"名词 · 典型词尾","deck":"gen"},{"la":"plexus, -us m","en":"plexus, network of interlacing branches","zh":"丛","g":"名词 · 典型词尾","deck":"gen"},{"la":"pollex, -icis m","en":"thumb","zh":"拇指","g":"名词 · 典型词尾","deck":"gen"},{"la":"praescriptio, -ionis f","en":"prescription","zh":"处方","g":"名词 · 典型词尾","deck":"gen"},{"la":"processus, -us m","en":"process","zh":"突，过程","g":"名词 · 典型词尾","deck":"gen"},{"la":"quantitas, -tatis f","en":"quantity","zh":"量，数量","g":"名词 · 典型词尾","deck":"gen"},{"la":"rabies, -ei f","en":"rabies","zh":"狂犬病","g":"名词 · 典型词尾","deck":"gen"},{"la":"radix, -icis f","en":"root","zh":"根","g":"名词 · 典型词尾","deck":"gen"},{"la":"ramus, -i m","en":"branch","zh":"支","g":"名词 · 典型词尾","deck":"gen"},{"la":"regio, -ionis f","en":"region","zh":"区","g":"名词 · 典型词尾","deck":"gen"},{"la":"retina, -ae f","en":"retina","zh":"视网膜","g":"名词 · 典型词尾","deck":"gen"},{"la":"ruptura, -ae f","en":"rupture","zh":"破裂","g":"名词 · 典型词尾","deck":"gen"},{"la":"sanatio, -ionis f","en":"sanation, healing","zh":"治愈，愈合","g":"名词 · 典型词尾","deck":"gen"},{"la":"sensus, -us m","en":"sense","zh":"感觉","g":"名词 · 典型词尾","deck":"gen"},{"la":"septum, -i n","en":"septum, partition, dividing wall","zh":"隔，中隔","g":"名词 · 典型词尾","deck":"gen"},{"la":"series, -ei f","en":"series, serial","zh":"系列，序","g":"名词 · 典型词尾","deck":"gen"},{"la":"sigma, -matis n","en":"sigma, sigmoid colon","zh":"乙状结肠","g":"名词 · 典型词尾","deck":"gen"},{"la":"sirupus, -i m","en":"syrup","zh":"糖浆","g":"名词 · 典型词尾","deck":"gen"},{"la":"solutio, -ionis f","en":"solution","zh":"溶液","g":"名词 · 典型词尾","deck":"gen"},{"la":"spatium, -ii n","en":"space","zh":"间隙，空间","g":"名词 · 典型词尾","deck":"gen"},{"la":"species, -ei f","en":"tea-mixture","zh":"茶剂","g":"名词 · 典型词尾","deck":"gen"},{"la":"spina, -ae f","en":"spine, thorn","zh":"棘，脊柱","g":"名词 · 典型词尾","deck":"gen"},{"la":"status, -us m","en":"state, condition","zh":"状态，情况","g":"名词 · 典型词尾","deck":"gen"},{"la":"structura, -ae f","en":"structure","zh":"结构","g":"名词 · 典型词尾","deck":"gen"},{"la":"substantia, -ae f","en":"substance, matter, material","zh":"物质，实质","g":"名词 · 典型词尾","deck":"gen"},{"la":"sulcus, -i m","en":"sulcus, furrow","zh":"沟","g":"名词 · 典型词尾","deck":"gen"},{"la":"superficies, -ei f","en":"surface","zh":"表面","g":"名词 · 典型词尾","deck":"gen"},{"la":"sura, -ae f","en":"calf of the leg","zh":"腓肠，小腿肚","g":"名词 · 典型词尾","deck":"gen"},{"la":"sutura, -ae f","en":"suture","zh":"缝，缝合","g":"名词 · 典型词尾","deck":"gen"},{"la":"systema, -matis n","en":"system","zh":"系统","g":"名词 · 典型词尾","deck":"gen"},{"la":"tela, -ae f","en":"tissue","zh":"组织","g":"名词 · 典型词尾","deck":"gen"},{"la":"therapia, -ae f","en":"therapy","zh":"疗法","g":"名词 · 典型词尾","deck":"gen"},{"la":"thrombosis, -is f","en":"formation of thrombus in the blood vessel","zh":"血栓形成","g":"名词 · 典型词尾","deck":"gen"},{"la":"tibia, -ae f","en":"tibia, shinbone","zh":"胫骨","g":"名词 · 典型词尾","deck":"gen"},{"la":"tonsilla, -ae f","en":"tonsil","zh":"扁桃体","g":"名词 · 典型词尾","deck":"gen"},{"la":"truncus, -i m","en":"trunk","zh":"干，躯干","g":"名词 · 典型词尾","deck":"gen"},{"la":"tuberculum, -i n","en":"tubercle, small tuber","zh":"小结节","g":"名词 · 典型词尾","deck":"gen"},{"la":"tuberositas, -tatis f","en":"tuberosity","zh":"粗隆","g":"名词 · 典型词尾","deck":"gen"},{"la":"tunica, -ae f","en":"tunic, sheet, coating membrane","zh":"膜，被膜","g":"名词 · 典型词尾","deck":"gen"},{"la":"umbilicus, -i m","en":"navel, belly button","zh":"脐","g":"名词 · 典型词尾","deck":"gen"},{"la":"ulna, -ae f","en":"ulna","zh":"尺骨","g":"名词 · 典型词尾","deck":"gen"},{"la":"unguentum, -i n","en":"ointment","zh":"软膏","g":"名词 · 典型词尾","deck":"gen"},{"la":"valva, -ae f","en":"valve","zh":"瓣，瓣膜","g":"名词 · 典型词尾","deck":"gen"},{"la":"valvula, -ae f","en":"small valve","zh":"小瓣","g":"名词 · 典型词尾","deck":"gen"},{"la":"vena, -ae f","en":"vein","zh":"静脉","g":"名词 · 典型词尾","deck":"gen"},{"la":"ventriculus, -i m","en":"ventricle, stomach","zh":"室；胃","g":"名词 · 典型词尾","deck":"gen"},{"la":"vertebra, -ae f","en":"vertebra, spondyle","zh":"椎骨","g":"名词 · 典型词尾","deck":"gen"},{"la":"vesica, -ae f","en":"bladder","zh":"膀胱；囊","g":"名词 · 典型词尾","deck":"gen"},{"la":"vestibulum, -i n","en":"vestibule, entrance","zh":"前庭","g":"名词 · 典型词尾","deck":"gen"},{"la":"vitrum, -i n","en":"glass","zh":"玻璃；玻瓶","g":"名词 · 典型词尾","deck":"gen"},{"la":"acutus 3","en":"acute","zh":"急性的；尖的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"albus 3","en":"white","zh":"白的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"antisepticus 3","en":"antiseptic","zh":"防腐的，抗菌的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"benignus 3","en":"benign","zh":"良性的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"cavus 3","en":"hollow, concave","zh":"空的，凹的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"chirurgicus 3","en":"surgical","zh":"外科的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"chronicus 3","en":"chronic","zh":"慢性的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"congenitus 3","en":"congenital","zh":"先天的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"contusus 3","en":"contused, subdued","zh":"挫伤的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"crassus 3","en":"large (of the large intestine)","zh":"粗大的，大肠的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"curativus 3","en":"curative, therapeutic","zh":"治疗的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"dexter 3","en":"right","zh":"右的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"dolorosus 3","en":"painful","zh":"疼痛的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"fractus 3","en":"broken, shattered","zh":"骨折的，破碎的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"gastricus 3","en":"gastric","zh":"胃的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"gravidus 3","en":"pregnant","zh":"怀孕的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"hamatus 3","en":"hooked, crooked","zh":"钩状的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"humanus 3","en":"human","zh":"人的，人类的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"iliacus 3","en":"iliac","zh":"髂的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"internus 3","en":"internal","zh":"内的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"interphalangeus 3","en":"interphalangeal","zh":"指间的，趾间的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"intimus 3","en":"innermost","zh":"最内的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"laesus 3","en":"injured","zh":"受伤的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"latissimus 3","en":"widest, very spacious","zh":"最宽的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"latus 3","en":"wide","zh":"宽的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"liquidus 3","en":"liquid, fluid","zh":"液体的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"longus 3","en":"long","zh":"长的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"lymphaticus 3","en":"lymphatic","zh":"淋巴的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"magnus 3","en":"big","zh":"大的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"malignus 3","en":"malignant","zh":"恶性的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"medius 3","en":"middle","zh":"中间的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"minimus 3","en":"the smallest (fifth digit)","zh":"最小的，小指的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"mucosus 3","en":"mucous, with mucus","zh":"黏液的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"necessarius 3","en":"inevitable, necessary","zh":"必要的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"obliquus 3","en":"oblique, sidelong","zh":"斜的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"ophthalmicus 3","en":"ophthalmic","zh":"眼的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"opticus 3","en":"optic","zh":"视的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"optimus 3","en":"optimal, the best","zh":"最好的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"pancreaticus 3","en":"pancreatic","zh":"胰的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"pathoanatomicus 3","en":"pathoanatomical","zh":"病理解剖的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"punctus 3","en":"pierced, stung, punctured","zh":"刺伤的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"radiocarpeus 3","en":"radiocarpal","zh":"桡腕的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"ruber 3","en":"red","zh":"红的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"sangineus 3","en":"of blood, bloody","zh":"血的，含血的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"sanus 3","en":"sane, sound, healthy","zh":"健康的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"secundus 3","en":"second","zh":"第二的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"sinister 3","en":"left","zh":"左的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"subcutaneus 3","en":"subcutaneous, under the skin","zh":"皮下的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"tipicus 3","en":"typical","zh":"典型的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"transversus 3","en":"transversal","zh":"横的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"tumorosus 3","en":"tumorous","zh":"肿瘤性的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"ulcerosus 3","en":"ulcerous, with ulcer","zh":"溃疡性的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"vagus 3","en":"wandering (vagus nerve)","zh":"迷走的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"varius 3","en":"various","zh":"多样的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"venosus 3","en":"venous","zh":"静脉的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"verus 3","en":"true, real","zh":"真的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"femoralis 2","en":"pertaining to the femur bone","zh":"股骨的","g":"形容词 · 三尾 第1/2变格","deck":"gen"},{"la":"anularis 2","en":"annular (ring finger)","zh":"环状的，无名指的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"brachialis 2","en":"brachial","zh":"臂的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"brevis 2","en":"short","zh":"短的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"catharralis 2","en":"with catarrh (flow of mucus)","zh":"卡他的，黏液性的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"centralis 2","en":"central","zh":"中央的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"cervicalis 2","en":"cervical, of the neck","zh":"颈的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"clavicularis 2","en":"clavicular","zh":"锁骨的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"costalis 2","en":"costal, of the rib","zh":"肋的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"dorsalis 2","en":"dorsal","zh":"背的，背侧的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"facialis 2","en":"facial","zh":"面的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"frontalis 2","en":"frontal","zh":"额的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"gravis 2","en":"heavy, serious","zh":"重的，严重的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"humeralis 2","en":"of the humerus","zh":"肱骨的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"intercostalis 2","en":"intercostal, between the ribs","zh":"肋间的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"interspinalis 2","en":"interspinal","zh":"棘间的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"lateralis 2","en":"lateral","zh":"外侧的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"letalis 2","en":"lethal","zh":"致死的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"longitudinalis 2","en":"longitudinal","zh":"纵的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"mentalis 2","en":"mental","zh":"颏的；精神的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"molaris 2","en":"molar","zh":"磨牙的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"mollis 2","en":"soft","zh":"软的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"muscularis 2","en":"muscular","zh":"肌的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"nasalis 2","en":"nasal","zh":"鼻的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"occipitalis 2","en":"occipital","zh":"枕的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"oralis 2","en":"oral","zh":"口的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"orbitalis 2","en":"orbital","zh":"眶的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"parietalis 2","en":"parietal","zh":"壁的，顶的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"pulmonalis 2","en":"pulmonal","zh":"肺的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"radialis 2","en":"radial","zh":"桡的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"renalis 2","en":"renal","zh":"肾的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"sagittalis 2","en":"sagittal","zh":"矢状的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"sterilis 2","en":"sterile","zh":"无菌的，不育的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"subscapularis 2","en":"subscapular","zh":"肩胛下的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"superficialis 2","en":"superficial","zh":"浅的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"tenuis 2","en":"thin, slight","zh":"细的，薄的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"thoracalis 2","en":"of the thorax","zh":"胸的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"universalis 2","en":"universal","zh":"普遍的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"vermiformis 2","en":"vermiform","zh":"蠕虫状的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"vertebralis 2","en":"vertebral","zh":"椎骨的","g":"形容词 · 二尾 第3变格","deck":"gen"},{"la":"anterior, -ius","en":"anterior, forward","zh":"前面的","g":"形容词 · 比较级","deck":"gen"},{"la":"inferior, -ius","en":"inferior, lower","zh":"下方的","g":"形容词 · 比较级","deck":"gen"},{"la":"maior, maius","en":"bigger, major","zh":"较大的","g":"形容词 · 比较级","deck":"gen"},{"la":"minor, minus","en":"smaller","zh":"较小的","g":"形容词 · 比较级","deck":"gen"},{"la":"posterior, -ius","en":"posterior","zh":"后面的","g":"形容词 · 比较级","deck":"gen"},{"la":"superior, -ius","en":"superior, higher","zh":"上方的","g":"形容词 · 比较级","deck":"gen"},{"la":"ascendens (-ntis)","en":"ascending","zh":"升的","g":"形容词 · 一尾 现在分词","deck":"gen"},{"la":"descendens (-ntis)","en":"descending","zh":"降的","g":"形容词 · 一尾 现在分词","deck":"gen"},{"la":"laxans (-ntis)","en":"relaxing, loosening","zh":"缓泻的，松弛的","g":"形容词 · 一尾 现在分词","deck":"gen"},{"la":"refrigerans (-antis)","en":"refreshing, cooling","zh":"清凉的","g":"形容词 · 一尾 现在分词","deck":"gen"},{"la":"simplex (-icis)","en":"simple","zh":"单纯的","g":"形容词 · 一尾 现在分词","deck":"gen"},{"la":"a / ab + Abl.","en":"from, away from","zh":"从，离开","g":"介词","deck":"gen"},{"la":"ad + Acc.","en":"to, for","zh":"向，到","g":"介词","deck":"gen"},{"la":"adversus + Acc.","en":"against","zh":"反对，对抗","g":"介词","deck":"gen"},{"la":"ante + Acc.","en":"before","zh":"在之前","g":"介词","deck":"gen"},{"la":"contra + Acc.","en":"against","zh":"对抗，反","g":"介词","deck":"gen"},{"la":"cum + Abl.","en":"with","zh":"和一起","g":"介词","deck":"gen"},{"la":"de + Abl.","en":"about","zh":"关于","g":"介词","deck":"gen"},{"la":"e / ex + Abl.","en":"out, out of","zh":"从出","g":"介词","deck":"gen"},{"la":"in + Acc.","en":"into","zh":"进入","g":"介词","deck":"gen"},{"la":"in + Abl.","en":"in, on","zh":"在里面，在上面","g":"介词","deck":"gen"},{"la":"inter + Acc.","en":"among, between","zh":"在之间","g":"介词","deck":"gen"},{"la":"intra + Acc.","en":"into, within","zh":"在内","g":"介词","deck":"gen"},{"la":"per + Acc.","en":"through","zh":"通过","g":"介词","deck":"gen"},{"la":"post + Acc.","en":"after, behind","zh":"在之后","g":"介词","deck":"gen"},{"la":"pro + Abl.","en":"for, instead of","zh":"为了；代替","g":"介词","deck":"gen"},{"la":"propter + Acc.","en":"because of","zh":"因为","g":"介词","deck":"gen"},{"la":"sine + Abl.","en":"without","zh":"没有，无","g":"介词","deck":"gen"},{"la":"sub + Acc./Abl.","en":"under, below","zh":"在下面","g":"介词","deck":"gen"},{"la":"ren","en":"kidney","zh":"肾","g":"泌尿系统 · Urinary","deck":"ana2","note":"ren, renis m"},{"la":"hilus renalis / hilum renale","en":"renal hilum","zh":"肾门","g":"泌尿系统 · Urinary","deck":"ana2","note":"hilus, -i m / hilum, -i n；血管神经进出器官之处"},{"la":"ureter","en":"ureter","zh":"输尿管","g":"泌尿系统 · Urinary","deck":"ana2","note":"ureter, -eris f – 排尿管"},{"la":"vesica urinaria","en":"urinary bladder","zh":"膀胱","g":"泌尿系统 · Urinary","deck":"ana2","note":"vesica, -ae f；urinarius 3 – 尿的"},{"la":"urethra","en":"urethra","zh":"尿道","g":"泌尿系统 · Urinary","deck":"ana2","note":"urethra, -ae f – 排尿管"},{"la":"calices renales","en":"renal calyces","zh":"肾盏","g":"泌尿系统 · Urinary","deck":"ana2","note":"calices, -um f（复数）– 杯、盏"},{"la":"pelvis renalis","en":"renal pelvis","zh":"肾盂","g":"泌尿系统 · Urinary","deck":"ana2","note":"pelvis, -is f；renalis 2 – 肾的"},{"la":"arteria renalis","en":"renal artery","zh":"肾动脉","g":"泌尿系统 · Urinary","deck":"ana2"},{"la":"substantia medullaris","en":"renal medulla / medullary substance","zh":"肾髓质","g":"泌尿系统 · Urinary","deck":"ana2","note":"medullaris 2 – 髓的"},{"la":"substantia corticalis","en":"renal cortex / cortical substance","zh":"肾皮质","g":"泌尿系统 · Urinary","deck":"ana2","note":"corticalis 2 – 皮质的"},{"la":"ductus deferens / vas deferens","en":"vas deferens, sperm duct","zh":"输精管","g":"男性生殖器 · Male","deck":"ana2","note":"ductus, -us m；deferens (-ntis)"},{"la":"penis","en":"penis","zh":"阴茎","g":"男性生殖器 · Male","deck":"ana2","note":"penis, -is m"},{"la":"glans penis","en":"glans penis","zh":"阴茎头","g":"男性生殖器 · Male","deck":"ana2","note":"glans, glandis f – 龟头"},{"la":"scrotum","en":"scrotum","zh":"阴囊","g":"男性生殖器 · Male","deck":"ana2","note":"内含睾丸的皮囊"},{"la":"testis","en":"testicle","zh":"睾丸","g":"男性生殖器 · Male","deck":"ana2","note":"testis, -is m"},{"la":"vesicula seminalis","en":"seminal vesicle","zh":"精囊","g":"男性生殖器 · Male","deck":"ana2","note":"vesicula – 小囊；seminalis 2 – 精液的"},{"la":"prostata","en":"prostate","zh":"前列腺","g":"男性生殖器 · Male","deck":"ana2","note":"prostata, -ae f"},{"la":"epydidimis","en":"epididymis","zh":"附睾","g":"男性生殖器 · Male","deck":"ana2","note":"epydidimis, -idis f"},{"la":"rectum","en":"rectum","zh":"直肠","g":"男性生殖器 · Male","deck":"ana2","note":"直肠（直管）"},{"la":"fundus uteri","en":"uterine fundus","zh":"子宫底","g":"女性生殖器 · Female","deck":"ana2","note":"fundus, -i m – 底；uterus, -i m – 子宫"},{"la":"corpus uteri","en":"uterine body","zh":"子宫体","g":"女性生殖器 · Female","deck":"ana2","note":"corpus, -oris n – 体"},{"la":"cervix uteri","en":"uterine cervix","zh":"子宫颈","g":"女性生殖器 · Female","deck":"ana2","note":"cervix, -icis f – 颈"},{"la":"portio vaginalis uteri","en":"vaginal portion of the uterus","zh":"子宫阴道部","g":"女性生殖器 · Female","deck":"ana2","note":"portio, -ionis f – 部分；vaginalis 2 – 阴道的"},{"la":"ovarium","en":"ovary","zh":"卵巢","g":"女性生殖器 · Female","deck":"ana2","note":"ovarium, -i n"},{"la":"ovum","en":"ovum, egg","zh":"卵，卵细胞","g":"女性生殖器 · Female","deck":"ana2","note":"ovum, -i n"},{"la":"tuba uterina","en":"fallopian tube / uterine tube","zh":"输卵管","g":"女性生殖器 · Female","deck":"ana2","note":"tuba, -ae f – 管；uterinus 3 – 子宫的"},{"la":"vagina","en":"vagina","zh":"阴道","g":"女性生殖器 · Female","deck":"ana2","note":"vagina, -ae f"},{"la":"hypothalamus","en":"hypothalamus","zh":"下丘脑","g":"内分泌系统 · Endocrine","deck":"ana2","note":"hypothalamus, -i m"},{"la":"hypophysis cerebri","en":"hypophysis of the brain (pituitary)","zh":"垂体","g":"内分泌系统 · Endocrine","deck":"ana2","note":"hypophysis, -is m；cerebrum, -i n – 脑"},{"la":"glandula parathyroidea","en":"parathyroid gland","zh":"甲状旁腺","g":"内分泌系统 · Endocrine","deck":"ana2","note":"parathyroideus 3 – 甲状旁腺的"},{"la":"glandula thyroidea","en":"thyroid gland","zh":"甲状腺","g":"内分泌系统 · Endocrine","deck":"ana2","note":"thyroideus 3 – 甲状腺的"},{"la":"thymus","en":"thymus","zh":"胸腺","g":"内分泌系统 · Endocrine","deck":"ana2","note":"thymus, -i m"},{"la":"glandula suprarenalis","en":"adrenal gland","zh":"肾上腺","g":"内分泌系统 · Endocrine","deck":"ana2","note":"supra- 上 + ren 肾"},{"la":"pancreas","en":"pancreas","zh":"胰","g":"内分泌系统 · Endocrine","deck":"ana2","note":"pancreas, -atis n"},{"la":"hyster(o)-, metr(o)-","en":"uterus, womb","zh":"子宫","g":"生殖器 · 希腊-拉丁对应","deck":"cli2","note":"拉丁：uterus, -i m"},{"la":"colp(o)-","en":"vagina","zh":"阴道","g":"生殖器 · 希腊-拉丁对应","deck":"cli2","note":"拉丁：vagina, -ae f"},{"la":"orchi(o)-, orchid(o)-","en":"testis, testicle","zh":"睾丸","g":"生殖器 · 希腊-拉丁对应","deck":"cli2","note":"拉丁：testis, -is m"},{"la":"phall(o)-","en":"penis","zh":"阴茎","g":"生殖器 · 希腊-拉丁对应","deck":"cli2","note":"拉丁：penis, -is m"},{"la":"oophor(o)-","en":"ovary","zh":"卵巢","g":"生殖器 · 希腊-拉丁对应","deck":"cli2","note":"拉丁：ovarium, -i n"},{"la":"oo-","en":"egg","zh":"卵","g":"生殖器 · 希腊-拉丁对应","deck":"cli2","note":"拉丁：ovum, -i n"},{"la":"salping(o)-","en":"fallopian tube","zh":"输卵管","g":"生殖器 · 希腊-拉丁对应","deck":"cli2","note":"拉丁：tuba uterina"},{"la":"-algia","en":"pain","zh":"痛","g":"前后缀 · 生殖器","deck":"cli2"},{"la":"crypt(o)-","en":"hidden","zh":"隐，隐藏","g":"前后缀 · 生殖器","deck":"cli2"},{"la":"-rrhagia","en":"abnormal flow, excessive flow","zh":"异常流出，出血","g":"前后缀 · 生殖器","deck":"cli2"},{"la":"-rrhexis","en":"rupture","zh":"破裂","g":"前后缀 · 生殖器","deck":"cli2"},{"la":"orchiotomia","en":"incision into the testis","zh":"睾丸切开术","g":"术语释义 · 生殖器","deck":"cli2"},{"la":"hysterectomia","en":"removal / excision of the womb","zh":"子宫切除术","g":"术语释义 · 生殖器","deck":"cli2"},{"la":"hysteralgia","en":"pain of the uterus","zh":"子宫痛","g":"术语释义 · 生殖器","deck":"cli2"},{"la":"metrorrhagia","en":"abnormal bleeding between regular menstrual periods","zh":"子宫出血（经间出血）","g":"术语释义 · 生殖器","deck":"cli2"},{"la":"metrorrhexis","en":"rupture of the uterus","zh":"子宫破裂","g":"术语释义 · 生殖器","deck":"cli2"},{"la":"colpitis","en":"inflammation of the vagina","zh":"阴道炎","g":"术语释义 · 生殖器","deck":"cli2"},{"la":"oophoritis","en":"inflammation of the ovaries","zh":"卵巢炎","g":"术语释义 · 生殖器","deck":"cli2"},{"la":"oophorectomia","en":"removal of the ovaries","zh":"卵巢切除术","g":"术语释义 · 生殖器","deck":"cli2"},{"la":"cryptorchidia","en":"hidden or obscure testis","zh":"隐睾","g":"术语释义 · 生殖器","deck":"cli2"},{"la":"phallitis","en":"inflammation of the penis","zh":"阴茎炎","g":"术语释义 · 生殖器","deck":"cli2"},{"la":"uteralgia","en":"pain of / in the uterus","zh":"子宫痛","g":"术语释义 · 生殖器","deck":"cli2"},{"la":"graviditas extrauterina","en":"pregnancy outside the uterine cavity / ectopic pregnancy","zh":"宫外孕","g":"术语释义 · 生殖器","deck":"cli2"},{"la":"myometrium","en":"smooth muscle tissue of the uterus","zh":"子宫肌层","g":"术语释义 · 生殖器","deck":"cli2"},{"la":"salpingitis","en":"inflammation of the fallopian tube","zh":"输卵管炎","g":"术语释义 · 生殖器","deck":"cli2"},{"la":"salpingotomia","en":"incision of the fallopian tube","zh":"输卵管切开术","g":"术语释义 · 生殖器","deck":"cli2"},{"la":"-malacia","en":"abnormal softening of a tissue","zh":"软化","g":"后缀 · 病理性","deck":"cli2"},{"la":"-necrosis","en":"death of the cells in an organ or tissue","zh":"坏死","g":"后缀 · 病理性","deck":"cli2"},{"la":"-plegia","en":"paralysis, stroke, cessation of motion","zh":"麻痹，瘫痪","g":"后缀 · 病理性","deck":"cli2"},{"la":"-sclerosis","en":"pathological hardening of a tissue","zh":"硬化","g":"后缀 · 病理性","deck":"cli2"},{"la":"osteomalacia","en":"softening of the bones (vitamin D deficiency)","zh":"骨软化","g":"术语释义 · 病理性","deck":"cli2"},{"la":"osteosclerosis","en":"abnormal hardening of bones","zh":"骨硬化","g":"术语释义 · 病理性","deck":"cli2"},{"la":"osteonecrosis","en":"loss of blood flow causing bone death","zh":"骨坏死","g":"术语释义 · 病理性","deck":"cli2"},{"la":"ophthalmomalacia","en":"abnormal softening of the eyeball","zh":"眼球软化","g":"术语释义 · 病理性","deck":"cli2"},{"la":"ophthalmoplegia","en":"defect in the movement of the eyes","zh":"眼肌麻痹","g":"术语释义 · 病理性","deck":"cli2"},{"la":"blepharoplegia","en":"paralysis of an eyelid","zh":"眼睑麻痹","g":"术语释义 · 病理性","deck":"cli2"},{"la":"bronchoplegia","en":"paralysis of the muscles of the bronchial walls","zh":"支气管肌麻痹","g":"术语释义 · 病理性","deck":"cli2"},{"la":"odontonecrosis","en":"extensive caries / loss of vitality of a tooth","zh":"牙坏死","g":"术语释义 · 病理性","deck":"cli2"},{"la":"myonecrosis","en":"localized death of muscle cell fibres","zh":"肌坏死","g":"术语释义 · 病理性","deck":"cli2"},{"la":"tympanosclerosis","en":"calcification of tissue in the eardrum and middle ear","zh":"鼓室硬化","g":"术语释义 · 病理性","deck":"cli2"},{"la":"arteriosclerosis","en":"thickening and hardening of the walls of the arteries","zh":"动脉硬化","g":"术语释义 · 病理性","deck":"cli2"},{"la":"encephalomalacia","en":"cerebral softening","zh":"脑软化","g":"术语释义 · 病理性","deck":"cli2"},{"la":"hypo-","en":"below, under, less than normal","zh":"下，低于正常","g":"前缀 · 通用","deck":"cli2"},{"la":"hyper-","en":"above, excessive","zh":"过，高于正常","g":"前缀 · 通用","deck":"cli2"},{"la":"pan(to)-","en":"all, whole, entire","zh":"全，整个","g":"前缀 · 通用","deck":"cli2"},{"la":"hemi- / semi-","en":"half","zh":"半","g":"前缀 · 通用","deck":"cli2"},{"la":"a- / an-","en":"no, not, without","zh":"无，不","g":"前缀 · 通用","deck":"cli2"},{"la":"hypovolaemia","en":"decreased volume of circulating blood","zh":"血容量减少","g":"术语释义 · 前缀","deck":"cli2"},{"la":"hypothermia","en":"abnormally low body temperature","zh":"低体温，体温过低","g":"术语释义 · 前缀","deck":"cli2"},{"la":"nervus hypoglossus","en":"the twelfth cranial nerve","zh":"舌下神经","g":"术语释义 · 前缀","deck":"cli2"},{"la":"hyperthermia","en":"body temperature greatly above normal","zh":"高热，体温过高","g":"术语释义 · 前缀","deck":"cli2"},{"la":"hypertensio","en":"abnormally high blood pressure","zh":"高血压","g":"术语释义 · 前缀","deck":"cli2"},{"la":"hyperaciditas","en":"excess acidity of the stomach","zh":"胃酸过多","g":"术语释义 · 前缀","deck":"cli2"},{"la":"hemiplegia","en":"paralysis of one side of the body","zh":"偏瘫","g":"术语释义 · 前缀","deck":"cli2"},{"la":"valvula semilunaris","en":"crescent-shaped valve (aorta / pulmonary artery)","zh":"半月瓣","g":"术语释义 · 前缀","deck":"cli2"},{"la":"canalis semicircularis","en":"three curved canals in the labyrinth of the ear","zh":"半规管","g":"术语释义 · 前缀","deck":"cli2"},{"la":"panangitis","en":"inflammation of all the coats of a blood vessel","zh":"全血管炎","g":"术语释义 · 前缀","deck":"cli2"},{"la":"pantalgia","en":"pain involving the entire body","zh":"全身痛","g":"术语释义 · 前缀","deck":"cli2"},{"la":"pandemia","en":"outbreak of a disease over a wide geographic area","zh":"大流行，瘟疫","g":"术语释义 · 前缀","deck":"cli2"},{"la":"anaesthesia","en":"insensitivity to pain, artificially induced","zh":"麻醉；感觉缺失","g":"术语释义 · 前缀","deck":"cli2"},{"la":"anuria","en":"nonpassage of urine (under 100 ml/day)","zh":"无尿","g":"术语释义 · 前缀","deck":"cli2"},{"la":"anaemia","en":"deficiency of red cells or haemoglobin","zh":"贫血","g":"术语释义 · 前缀","deck":"cli2"},{"la":"hydr(o)-","en":"water","zh":"水","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：aqua, -ae f"},{"la":"arthr(o)-","en":"joint","zh":"关节","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：articulatio, -ionis f"},{"la":"ot(o)-","en":"ear","zh":"耳","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：auris, -is f"},{"la":"cephal(o)-","en":"head","zh":"头","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：caput, -itis n"},{"la":"cyt(o)-","en":"cell","zh":"细胞","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：cellula, -ae f"},{"la":"encephal(o)-","en":"brain","zh":"脑","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：cerebrum, -i n"},{"la":"trachel(o)-","en":"neck","zh":"颈","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：cervix, -icis f；collum, -i n"},{"la":"somat(o)-","en":"body","zh":"身体","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：corpus, -oris n"},{"la":"dermat(o)-","en":"skin","zh":"皮肤","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：cutis, -is f"},{"la":"odont(o)-","en":"tooth","zh":"牙","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：dens, dentis m"},{"la":"dactyl(o)-","en":"finger, toe","zh":"指，趾","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：digitus, -i m"},{"la":"alg(o)-, -algia, -dynia","en":"pain","zh":"痛","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：dolor, -oris m"},{"la":"-tomia","en":"incision, cutting in","zh":"切开","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：incisio, -ionis f"},{"la":"-itis","en":"inflammation","zh":"炎","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：inflammatio, -ionis f"},{"la":"gloss(o)-","en":"tongue","zh":"舌","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：lingua, -ae f"},{"la":"cheir(o)-","en":"hand","zh":"手","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：manus, -us f"},{"la":"path(o)-, nos(o)-, -ia, -iasis, -osis","en":"disease","zh":"病","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：morbus, -i m"},{"la":"thanat(o)-","en":"death","zh":"死亡","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：mors, mortis f"},{"la":"my(o)-","en":"muscle","zh":"肌","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：musculus, -i m"},{"la":"rhin(o)-","en":"nose","zh":"鼻","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：nasus, -i m"},{"la":"neur(o)-","en":"nerve","zh":"神经","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：nervus, -i m"},{"la":"ophthalm(o)-","en":"eye","zh":"眼","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：oculus, -i m"},{"la":"stomat(o)-","en":"mouth","zh":"口","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：os, oris n"},{"la":"oste(o)-","en":"bone","zh":"骨","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：os, ossis n"},{"la":"pod(o)-","en":"leg, foot","zh":"足，腿","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：pes, pedis m"},{"la":"py(o)-","en":"pus","zh":"脓","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：pus, puris n"},{"la":"haem(o)-, haemat(o)-, -aemia","en":"blood","zh":"血","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：sanguis, -inis m"},{"la":"hist(o)-","en":"tissue","zh":"组织","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：tela, -ae f"},{"la":"angi(o)-","en":"vessel","zh":"血管，管","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：vas, vasis n"},{"la":"phleb(o)-","en":"vein","zh":"静脉","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：vena, -ae f"},{"la":"spondyl(o)-","en":"vertebra, spondyle","zh":"椎骨","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：vertebra, -ae f"},{"la":"bi(o)-","en":"life","zh":"生命","g":"希腊-拉丁对应（通用）","deck":"cli2","note":"拉丁：vita, -ae f"},{"la":"unus, una, unum","en":"one","zh":"一","g":"数词 1–23","deck":"presc"},{"la":"duo, duae, duo","en":"two","zh":"二","g":"数词 1–23","deck":"presc"},{"la":"tres, tria","en":"three","zh":"三","g":"数词 1–23","deck":"presc"},{"la":"quattuor","en":"four","zh":"四","g":"数词 1–23","deck":"presc"},{"la":"quinque","en":"five","zh":"五","g":"数词 1–23","deck":"presc"},{"la":"sex","en":"six","zh":"六","g":"数词 1–23","deck":"presc"},{"la":"septem","en":"seven","zh":"七","g":"数词 1–23","deck":"presc"},{"la":"octo","en":"eight","zh":"八","g":"数词 1–23","deck":"presc"},{"la":"novem","en":"nine","zh":"九","g":"数词 1–23","deck":"presc"},{"la":"decem","en":"ten","zh":"十","g":"数词 1–23","deck":"presc"},{"la":"undecim","en":"eleven","zh":"十一","g":"数词 1–23","deck":"presc"},{"la":"duodecim","en":"twelve","zh":"十二","g":"数词 1–23","deck":"presc"},{"la":"tredecim","en":"thirteen","zh":"十三","g":"数词 1–23","deck":"presc"},{"la":"quattuordecim","en":"fourteen","zh":"十四","g":"数词 1–23","deck":"presc"},{"la":"quindecim","en":"fifteen","zh":"十五","g":"数词 1–23","deck":"presc"},{"la":"sedecim","en":"sixteen","zh":"十六","g":"数词 1–23","deck":"presc"},{"la":"septendecim","en":"seventeen","zh":"十七","g":"数词 1–23","deck":"presc"},{"la":"duodeviginti","en":"eighteen","zh":"十八","g":"数词 1–23","deck":"presc"},{"la":"undeviginti","en":"nineteen","zh":"十九","g":"数词 1–23","deck":"presc"},{"la":"viginti","en":"twenty","zh":"二十","g":"数词 1–23","deck":"presc"},{"la":"viginti unus, una, unum","en":"twenty one","zh":"二十一","g":"数词 1–23","deck":"presc"},{"la":"viginti duo, duae, duo","en":"twenty two","zh":"二十二","g":"数词 1–23","deck":"presc"},{"la":"viginti tres, tria","en":"twenty three","zh":"二十三","g":"数词 1–23","deck":"presc"},{"la":"gramma, -atis n","en":"gram","zh":"克","g":"量词 · Quantities","deck":"presc"},{"la":"gutta, -ae f","en":"drop","zh":"滴","g":"量词 · Quantities","deck":"presc"},{"la":"litra, -ae f","en":"liter","zh":"升","g":"量词 · Quantities","deck":"presc"},{"la":"millilitra, -ae f","en":"milliliter","zh":"毫升","g":"量词 · Quantities","deck":"presc"},{"la":"scatula, -ae f","en":"box","zh":"盒","g":"量词 · Quantities","deck":"presc"},{"la":"aqua, -ae f","en":"water","zh":"水","g":"名词 · 药名等","deck":"presc"},{"la":"alcoholum, -i n","en":"alcohol","zh":"酒精","g":"名词 · 药名等","deck":"presc"},{"la":"ampulla, -ae f","en":"ampoule","zh":"安瓿","g":"名词 · 药名等","deck":"presc"},{"la":"capsula, -ae f","en":"capsule","zh":"胶囊","g":"名词 · 药名等","deck":"presc"},{"la":"cremor, -oris m","en":"cream","zh":"乳膏","g":"名词 · 药名等","deck":"presc"},{"la":"dosis, -is f","en":"dose, dosage","zh":"剂量","g":"名词 · 药名等","deck":"presc"},{"la":"extractum, -i n","en":"extract","zh":"浸膏，提取物","g":"名词 · 药名等","deck":"presc"},{"la":"liquor, -oris m","en":"liquid","zh":"溶液，液体","g":"名词 · 药名等","deck":"presc"},{"la":"nasogutta, -ae f","en":"nasal drop","zh":"滴鼻剂","g":"名词 · 药名等","deck":"presc"},{"la":"pilula, -ae f","en":"pill","zh":"丸剂","g":"名词 · 药名等","deck":"presc"},{"la":"pulvis, -eris m","en":"powder","zh":"粉剂","g":"名词 · 药名等","deck":"presc"},{"la":"oculogutta, -ae f","en":"eye-drop","zh":"滴眼剂","g":"名词 · 药名等","deck":"presc"},{"la":"solutio, -ionis f","en":"solution","zh":"溶液","g":"名词 · 药名等","deck":"presc"},{"la":"species, -ei f","en":"tea-mixture","zh":"茶剂","g":"名词 · 药名等","deck":"presc"},{"la":"unguentum, -i n","en":"ointment","zh":"软膏","g":"名词 · 药名等","deck":"presc"},{"la":"tabletta, -ae f","en":"tablet, pill","zh":"片剂","g":"名词 · 药名等","deck":"presc"},{"la":"venenum, -i n","en":"poison","zh":"毒药","g":"名词 · 药名等","deck":"presc"},{"la":"vitrum, -i n","en":"glass (bottle)","zh":"玻璃瓶","g":"名词 · 药名等","deck":"presc"},{"la":"analgeticus 3","en":"painkilling","zh":"止痛的","g":"形容词 · 处方","deck":"presc"},{"la":"destillatus 3","en":"distilled","zh":"蒸馏的","g":"形容词 · 处方","deck":"presc"},{"la":"fuscus 3","en":"dark","zh":"深色的","g":"形容词 · 处方","deck":"presc"},{"la":"laxans (-ntis)","en":"relaxing, loosening","zh":"缓泻的","g":"形容词 · 处方","deck":"presc"},{"la":"purificatus 3","en":"purified","zh":"精制的，纯净的","g":"形容词 · 处方","deck":"presc"},{"la":"refrigerans (-antis)","en":"refreshing, cooling","zh":"清凉的","g":"形容词 · 处方","deck":"presc"},{"la":"siccus 3","en":"dry","zh":"干燥的","g":"形容词 · 处方","deck":"presc"},{"la":"simplex (-icis)","en":"simple","zh":"单纯的","g":"形容词 · 处方","deck":"presc"},{"la":"Recipe!","en":"Take!","zh":"取！","g":"祈使句 · Imperatives","deck":"presc"},{"la":"Misce!","en":"Mix it! / It should be mixed!","zh":"混合！","g":"祈使句 · Imperatives","deck":"presc"},{"la":"Da! / Detur!","en":"Give! / It should be given!","zh":"给！/应给予","g":"祈使句 · Imperatives","deck":"presc"},{"la":"Signa! / Signetur!","en":"Mark it! / It should be marked!","zh":"标记！/应标记","g":"祈使句 · Imperatives","deck":"presc"},{"la":"Adde!","en":"Add!","zh":"加！","g":"祈使句 · Imperatives","deck":"presc"},{"la":"Divide!","en":"Divide it!","zh":"分！","g":"祈使句 · Imperatives","deck":"presc"},{"la":"Dilue!","en":"Dilute!","zh":"稀释！","g":"祈使句 · Imperatives","deck":"presc"},{"la":"Solve! / solvatur!","en":"Solve it! / It should be dissolved!","zh":"溶解！/应溶解","g":"祈使句 · Imperatives","deck":"presc"},{"la":"Fiat / fiant","en":"it / they should become","zh":"应制成","g":"祈使句 · Imperatives","deck":"presc"},{"la":"Ne repetatur! / Ne reiteretur!","en":"It must not be repeated!","zh":"不得重复！","g":"祈使句 · Imperatives","deck":"presc"},{"la":"ad chartam ceratam","en":"to the waxy paper","zh":"（涂于）蜡纸上","g":"处方用语 · Expressions","deck":"presc"},{"la":"ad manus medici","en":"to the hand of the doctor","zh":"交医生手中","g":"处方用语 · Expressions","deck":"presc"},{"la":"ad scatulam","en":"into the box","zh":"装盒","g":"处方用语 · Expressions","deck":"presc"},{"la":"ad usum medicinalem","en":"for medical use","zh":"供药用","g":"处方用语 · Expressions","deck":"presc"},{"la":"ad usum externum","en":"for external use","zh":"外用","g":"处方用语 · Expressions","deck":"presc"},{"la":"ad usum proprium","en":"for own use","zh":"自用","g":"处方用语 · Expressions","deck":"presc"},{"la":"ad usum veterinarium","en":"for veterinary use","zh":"兽用","g":"处方用语 · Expressions","deck":"presc"},{"la":"ad vitrum fuscum","en":"into dark glass","zh":"装深色瓶","g":"处方用语 · Expressions","deck":"presc"},{"la":"ad vitrum guttatorium","en":"into the glass with dropper","zh":"装滴瓶","g":"处方用语 · Expressions","deck":"presc"},{"la":"Unguentum ad manum","en":"Ointment for the hand.","zh":"手用软膏","g":"处方用语 · Expressions","deck":"presc"},{"la":"Pulvis ad irrigationem","en":"Powder for irrigation.","zh":"冲洗用粉","g":"处方用语 · Expressions","deck":"presc"},{"la":"intra arteriam","en":"into the artery","zh":"动脉内","g":"处方用语 · Expressions","deck":"presc"},{"la":"intra musculum","en":"into the muscle","zh":"肌内","g":"处方用语 · Expressions","deck":"presc"},{"la":"intra venam","en":"into the vein","zh":"静脉内","g":"处方用语 · Expressions","deck":"presc"},{"la":"intra cutim / cutem","en":"into the skin","zh":"皮内","g":"处方用语 · Expressions","deck":"presc"},{"la":"sub cutim / cutem","en":"under the skin","zh":"皮下","g":"处方用语 · Expressions","deck":"presc"},{"la":"Divide in doses aequales!","en":"Divide into equal parts!","zh":"分成等份！","g":"处方用语 · Expressions","deck":"presc"},{"la":"per rectum","en":"through the rectum","zh":"经直肠","g":"处方用语 · Expressions","deck":"presc"},{"la":"per os","en":"through the mouth","zh":"经口","g":"处方用语 · Expressions","deck":"presc"},{"la":"Unguentum contra dolorem.","en":"Ointment against pain.","zh":"止痛软膏","g":"处方用语 · Expressions","deck":"presc"},{"la":"bis in die","en":"twice a day","zh":"一日二次","g":"处方用语 · Expressions","deck":"presc"},{"la":"ter in die","en":"three times a day","zh":"一日三次","g":"处方用语 · Expressions","deck":"presc"},{"la":"Periculum in mora.","en":"Danger in delay.","zh":"延误有危险","g":"处方用语 · Expressions","deck":"presc"},{"la":"Da sub signo veneni!","en":"Give it under the sign of poison.","zh":"给（并标）毒药标记！","g":"处方用语 · Expressions","deck":"presc"},{"la":"ex tempore","en":"at the time, immediately","zh":"临时配制","g":"处方用语 · Expressions","deck":"presc"},{"la":"Da cum pipetta!","en":"Give it with pipette!","zh":"用滴管给予！","g":"处方用语 · Expressions","deck":"presc"},{"la":"pro die","en":"per day, for a day","zh":"一日量","g":"处方用语 · Expressions","deck":"presc"},{"la":"pro dosi","en":"per dose, for one dose","zh":"一次量","g":"处方用语 · Expressions","deck":"presc"},{"la":"pro infante","en":"for a baby","zh":"婴儿用","g":"处方用语 · Expressions","deck":"presc"},{"la":"pro inhalatione","en":"for inhalation","zh":"吸入用","g":"处方用语 · Expressions","deck":"presc"},{"la":"pro parvulo","en":"for a child","zh":"儿童用","g":"处方用语 · Expressions","deck":"presc"},{"la":"pro usu externo","en":"for external use","zh":"外用","g":"处方用语 · Expressions","deck":"presc"},{"la":"pro usu proprio","en":"for own use","zh":"自用","g":"处方用语 · Expressions","deck":"presc"},{"la":"sine morbo","en":"without any disease","zh":"无病","g":"处方用语 · Expressions","deck":"presc"},{"la":"anaestheticum","en":"anaesthetic (loss of bodily sensations)","zh":"麻醉剂","g":"药物类别 · 抗/无","deck":"presc"},{"la":"analgeticum","en":"analgesic, painkiller","zh":"镇痛药","g":"药物类别 · 抗/无","deck":"presc"},{"la":"antidiarrhoicum","en":"antidiarrheal","zh":"止泻药","g":"药物类别 · 抗/无","deck":"presc"},{"la":"antidyspnoicum","en":"anti-dyspnoea agent (relieves difficult breathing)","zh":"抗呼吸困难药","g":"药物类别 · 抗/无","deck":"presc"},{"la":"antiemeticum","en":"antiemetic (against nausea and vomiting)","zh":"止吐药","g":"药物类别 · 抗/无","deck":"presc"},{"la":"antineuralgicum","en":"antineuralgic (relieves neuralgia)","zh":"抗神经痛药","g":"药物类别 · 抗/无","deck":"presc"},{"la":"antiphlogisticum","en":"antiphlogistic (reduces inflammation)","zh":"抗炎药","g":"药物类别 · 抗/无","deck":"presc"},{"la":"antipyreticum","en":"antipyretic (reduces fever)","zh":"退热药","g":"药物类别 · 抗/无","deck":"presc"},{"la":"antirheumaticum","en":"antirheumatic","zh":"抗风湿药","g":"药物类别 · 抗/无","deck":"presc"},{"la":"antiasthmaticum","en":"antiasthmatic","zh":"平喘药","g":"药物类别 · 抗/无","deck":"presc"},{"la":"antimycoticum","en":"antimycotic (antifungal)","zh":"抗真菌药","g":"药物类别 · 抗/无","deck":"presc"},{"la":"antisepticum","en":"antiseptic (prevents infection)","zh":"防腐药，抗菌药","g":"药物类别 · 抗/无","deck":"presc"},{"la":"antacidum","en":"antacid (reduces stomach acid)","zh":"抗酸药","g":"药物类别 · 抗/无","deck":"presc"},{"la":"antidotum","en":"antidote (counteracts a poison)","zh":"解毒剂","g":"药物类别 · 抗/无","deck":"presc"},{"la":"anticonvulsivum","en":"anticonvulsant (prevents seizures)","zh":"抗惊厥药","g":"药物类别 · 抗/无","deck":"presc"},{"la":"antitussivum / contratussicum","en":"antitussive (works against coughing)","zh":"镇咳药","g":"药物类别 · 抗/无","deck":"presc"},{"la":"bronchospasmolyticum","en":"bronchospasmolytic","zh":"支气管解痉药","g":"药物类别 · 混合","deck":"presc"},{"la":"dermatologicum","en":"dermatological","zh":"皮肤病用药","g":"药物类别 · 混合","deck":"presc"},{"la":"digestivum","en":"digestant","zh":"助消化药","g":"药物类别 · 混合","deck":"presc"},{"la":"diureticum","en":"diuretic","zh":"利尿药","g":"药物类别 · 混合","deck":"presc"},{"la":"emeticum","en":"emetic (induces vomiting)","zh":"催吐药","g":"药物类别 · 混合","deck":"presc"},{"la":"expectorans","en":"expectorant (thins mucus)","zh":"祛痰药","g":"药物类别 · 混合","deck":"presc"},{"la":"haemopoeticum","en":"hematopoietic medication","zh":"造血药","g":"药物类别 · 混合","deck":"presc"},{"la":"hypnoticum","en":"hypnotic (induces sleep)","zh":"催眠药","g":"药物类别 · 混合","deck":"presc"},{"la":"laxativum","en":"laxative","zh":"泻药","g":"药物类别 · 混合","deck":"presc"},{"la":"localanaestheticum","en":"local anesthetic","zh":"局部麻醉药","g":"药物类别 · 混合","deck":"presc"},{"la":"narcoticum","en":"narcotic","zh":"麻醉性镇痛药，麻醉药","g":"药物类别 · 混合","deck":"presc"},{"la":"nephrolyticum","en":"nephrolytic (dissolves kidney stones)","zh":"溶肾石药","g":"药物类别 · 混合","deck":"presc"},{"la":"ophthalmicum","en":"ophthalmic (for the eye)","zh":"眼用药","g":"药物类别 · 混合","deck":"presc"},{"la":"otologicum","en":"otic / otic drug (for the ear)","zh":"耳用药","g":"药物类别 · 混合","deck":"presc"},{"la":"purgativum","en":"purgative (strong laxative)","zh":"峻泻药","g":"药物类别 · 混合","deck":"presc"},{"la":"rhinologicum","en":"rhinological (for the nose)","zh":"鼻用药","g":"药物类别 · 混合","deck":"presc"},{"la":"sedativum","en":"sedative","zh":"镇静药","g":"药物类别 · 混合","deck":"presc"},{"la":"spasmolyticum","en":"spasmolytic, antispasmodic","zh":"解痉药","g":"药物类别 · 混合","deck":"presc"},{"la":"vasodilatator","en":"vasodilator","zh":"血管扩张药","g":"药物类别 · 混合","deck":"presc"}];
+const DECKS = [{"id":"gen","name":"总词汇 General Vocab","count":350},{"id":"ana2","name":"解剖 · 2nd MTO","count":34},{"id":"cli2","name":"临床 · 2nd MTO","count":94},{"id":"presc","name":"处方 · 2nd MTO","count":133}];
+const GROUPS = ["名词 · 不规则词尾","名词 · 典型词尾","形容词 · 三尾 第1/2变格","形容词 · 二尾 第3变格","形容词 · 比较级","形容词 · 一尾 现在分词","介词","泌尿系统 · Urinary","男性生殖器 · Male","女性生殖器 · Female","内分泌系统 · Endocrine","生殖器 · 希腊-拉丁对应","前后缀 · 生殖器","术语释义 · 生殖器","后缀 · 病理性","术语释义 · 病理性","前缀 · 通用","术语释义 · 前缀","希腊-拉丁对应（通用）","数词 1–23","量词 · Quantities","名词 · 药名等","形容词 · 处方","祈使句 · Imperatives","处方用语 · Expressions","药物类别 · 抗/无","药物类别 · 混合"];
+
+const LS_KEY = 'latin-flashcards.v1';
+const state = {
+  decks: new Set(DECKS.map(d=>d.id)),
+  group: '',
+  pos: 0,
+  flipped: false,
+  swap: false,
+  shuffle: false,
+  onlyNew: false,
+  listOpen: false,
+  order: [],
+  pool: [],
+  known: {},
+  search: ''
+};
+
+/* ---------- persistence ---------- */
+function load(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(raw){
+      const o = JSON.parse(raw);
+      state.known = o.known || {};
+      if(Array.isArray(o.decks) && o.decks.length) state.decks = new Set(o.decks.filter(d=>DECKS.some(x=>x.id===d)));
+      state.swap = !!o.swap;
+      state.shuffle = !!o.shuffle;
+    }
+  }catch(e){}
+}
+function save(){
+  try{
+    localStorage.setItem(LS_KEY, JSON.stringify({known:state.known, decks:[...state.decks], swap:state.swap, shuffle:state.shuffle}));
+  }catch(e){}
+}
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const keyOf = c => c.la + '|' + c.deck;
+const isKnown = c => !!state.known[keyOf(c)];
+
+function rebuildPool(){
+  let arr = DATA.filter(c => state.decks.has(c.deck));
+  if(state.group) arr = arr.filter(c => c.g === state.group);
+  if(state.onlyNew) arr = arr.filter(c => !isKnown(c));
+  state.pool = arr;
+  if(state.shuffle){
+    for(let i=arr.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+  }
+  state.pos = Math.min(state.pos, Math.max(0, arr.length-1));
+  render();
+}
+
+function current(){ return state.pool[state.pos]; }
+
+/* ---------- render ---------- */
+function renderDecks(){
+  const wrap = $('decks');
+  wrap.innerHTML = '';
+  DECKS.forEach(d=>{
+    const b = document.createElement('button');
+    b.className = 'deck';
+    b.setAttribute('aria-pressed', state.decks.has(d.id) ? 'true' : 'false');
+    b.innerHTML = '<span>'+d.name+'</span><span class="cnt">'+d.count+'</span>';
+    b.onclick = ()=>{
+      if(state.decks.has(d.id)){
+        if(state.decks.size>1) state.decks.delete(d.id);
+      } else state.decks.add(d.id);
+      state.pos = 0; save(); renderDecks(); rebuildPool(); syncGroupOptions();
+    };
+    wrap.appendChild(b);
+  });
+}
+
+function syncGroupOptions(){
+  const sel = $('groupFilter');
+  const present = new Set(DATA.filter(c=>state.decks.has(c.deck)).map(c=>c.g));
+  const list = GROUPS.filter(g=>present.has(g));
+  const prev = state.group;
+  sel.innerHTML = '<option value="">全部（'+[...present].length+' 组）</option>' + list.map(g=>'<option value="'+g+'">'+g+'</option>').join('');
+  if(prev && list.includes(prev)) sel.value = prev; else { state.group=''; sel.value=''; }
+}
+
+function render(){
+  const c = current();
+  const total = state.pool.length;
+  const knownCount = state.pool.filter(isKnown).length;
+  $('bar').style.width = total ? (knownCount/total*100).toFixed(1)+'%' : '0%';
+  $('counter').textContent = total ? (state.pos+1)+' / '+total : '0 / 0';
+  $('stats').textContent = '已掌握 ' + knownCount + ' / ' + total + (total ? ' · ' + Math.round(knownCount/total*100) + '%' : '');
+  $('scope').textContent = state.group ? '· ' + state.group : '';
+
+  if(!c){
+    $('frontWord').textContent = '没有卡片';
+    $('frontEn').textContent = state.onlyNew ? '这个范围里已经全部掌握了 🎉' : '请选择至少一个词库';
+    $('frontGroup').textContent = '';
+    $('backWord').textContent = '';
+    $('backEn').textContent = '';
+    $('backNote').hidden = true;
+    return;
+  }
+
+  const fGroup = c.g;
+  const flag = isKnown(c) ? '✓ 已掌握' : '● 未掌握';
+  const flagCls = isKnown(c) ? 'flag y' : 'flag n';
+
+  if(state.swap){
+    $('frontWord').textContent = c.zh;
+    $('frontWord').className = 'word zh';
+    $('frontEn').textContent = c.en;
+    $('backWord').textContent = c.la;
+    $('backWord').className = 'word';
+    $('backEn').textContent = c.en;
+    $('backGroup').textContent = fGroup;
+  }else{
+    $('frontWord').textContent = c.la;
+    $('frontWord').className = 'word';
+    $('frontEn').textContent = '';
+    $('backWord').textContent = c.zh;
+    $('backWord').className = 'word zh';
+    $('backEn').textContent = c.en;
+    $('backGroup').textContent = fGroup;
+  }
+  $('frontGroup').textContent = fGroup;
+  $('backNote').hidden = !c.note;
+  $('backNote').textContent = c.note ? '构词 / 来源：'+c.note : '';
+
+  $('frontFlag').textContent = flag; $('frontFlag').className = flagCls;
+  $('backFlag').textContent = flag; $('backFlag').className = flagCls;
+
+  $('card').classList.toggle('flip', state.flipped);
+  $('btnFlip').textContent = state.flipped ? '回到正面' : '翻面';
+  renderTable();
+}
+
+function renderTable(){
+  if(!state.listOpen) return;
+  const q = state.search.trim().toLowerCase();
+  const rows = DATA.filter(c => state.decks.has(c.deck))
+    .filter(c => !state.group || c.g === state.group)
+    .filter(c => !q || (c.la+' '+c.zh+' '+c.en+' '+c.g).toLowerCase().includes(q));
+  $('tableCount').textContent = rows.length + ' 条';
+  $('tbody').innerHTML = rows.map(c =>
+    '<tr class="'+(isKnown(c)?'known':'')+'"><td class="la">'+esc(c.la)+'</td><td>'+esc(c.zh)+'</td><td>'+esc(c.en)+'</td><td style="color:var(--muted);font-size:12px">'+esc(c.g)+'</td></tr>'
+  ).join('') || '<tr><td colspan="4" class="empty">没有匹配的卡片</td></tr>';
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])); }
+
+/* ---------- actions ---------- */
+function flip(){ if(!current()) return; state.flipped = !state.flipped; $('card').classList.toggle('flip', state.flipped); $('btnFlip').textContent = state.flipped ? '回到正面' : '翻面'; }
+function go(delta){
+  if(!state.pool.length) return;
+  state.pos = (state.pos + delta + state.pool.length) % state.pool.length;
+  state.flipped = false;
+  $('btnFlip').textContent = '翻面';
+  render();
+}
+function grade(ok){
+  const c = current(); if(!c) return;
+  if(ok) state.known[keyOf(c)] = 1; else delete state.known[keyOf(c)];
+  save();
+  if(state.onlyNew && ok){ rebuildPool(); }
+  else { state.flipped = false; go(1); }
+  render();
+}
+function resetProgress(){
+  if(!confirm('清空所有「已掌握」记录？')) return;
+  state.known = {}; save(); rebuildPool();
+}
+
+/* ---------- speech ---------- */
+let voices = [];
+function pickVoice(lang){
+  const pre = lang.slice(0,2).toLowerCase();
+  return voices.find(v=>v.lang && v.lang.toLowerCase().startsWith(pre)) || null;
+}
+function speak(){
+  const c = current(); if(!c || !window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const text = state.swap ? (c.la) : (c.la);
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'it-IT'; u.rate = .9; u.pitch = 1;
+  const v = pickVoice('it') || pickVoice('la');
+  if(v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+
+/* ---------- wiring ---------- */
+load();
+if(window.speechSynthesis){
+  const refresh = ()=> voices = speechSynthesis.getVoices();
+  refresh(); speechSynthesis.onvoiceschanged = refresh;
+}
+
+renderDecks();
+syncGroupOptions();
+syncSwapButton();
+rebuildPool();
+
+function syncSwapButton(){
+  $('btnSwap').textContent = state.swap ? '⇄ 正面：中文 + 英文' : '⇄ 正面：拉丁';
+  $('btnSwap').classList.toggle('on', state.swap);
+  $('btnShuffle').classList.toggle('on', state.shuffle);
+}
+
+$('groupFilter').onchange = e => { state.group = e.target.value; state.pos = 0; rebuildPool(); };
+
+$('btnFlip').onclick = flip;
+$('btnNext').onclick = ()=>go(1);
+$('btnPrev').onclick = ()=>go(-1);
+$('btnKnown').onclick = ()=>grade(true);
+$('btnAgain').onclick = ()=>grade(false);
+$('card').onclick = flip;
+
+$('btnSwap').onclick = ()=>{
+  state.swap = !state.swap;
+  $('btnSwap').textContent = state.swap ? '⇄ 正面：中文 + 英文' : '⇄ 正面：拉丁';
+  $('btnSwap').classList.toggle('on', state.swap);
+  save(); render();
+};$('btnShuffle').onclick = ()=>{
+  state.shuffle = !state.shuffle;
+  $('btnShuffle').classList.toggle('on', state.shuffle);
+  save(); rebuildPool();
+};
+$('btnOnlyNew').onclick = ()=>{
+  state.onlyNew = !state.onlyNew;
+  $('btnOnlyNew').classList.toggle('on', state.onlyNew);
+  state.pos = 0; rebuildPool();
+};
+$('btnList').onclick = ()=>{
+  state.listOpen = !state.listOpen;
+  $('tablewrap').classList.toggle('show', state.listOpen);
+  renderTable();
+};
+$('search').oninput = e => { state.search = e.target.value; renderTable(); };
+$('btnSpeak').onclick = speak;
+$('btnReset').onclick = resetProgress;
+$('btnReq').onclick = ()=> $('dlgReq').showModal();
+$('dlgClose').onclick = ()=> $('dlgReq').close();
+$('dlgCount').textContent = DATA.length;
+
+document.addEventListener('keydown', e=>{
+  if(e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  const k = e.key.toLowerCase();
+  if(e.code === 'Space' || k === 'enter'){ e.preventDefault(); flip(); }
+  else if(k === 'arrowright') go(1);
+  else if(k === 'arrowleft') go(-1);
+  else if(k === 'r'){ $('btnSwap').click(); }
+  else if(k === 's'){ $('btnShuffle').click(); }
+  else if(k === 'f'){ $('btnOnlyNew').click(); }
+  else if(k === 'l'){ $('btnList').click(); }
+  else if(k === 'p'){ speak(); }
+  else if(k === '1'){ grade(false); }
+  else if(k === '2'){ grade(true); }
+});
+
+/* touch swipe */
+let tx = 0;
+$('card').addEventListener('touchstart', e=> tx = e.touches[0].clientX, {passive:true});
+$('card').addEventListener('touchend', e=>{
+  const dx = e.changedTouches[0].clientX - tx;
+  if(Math.abs(dx) > 55){ go(dx < 0 ? 1 : -1); }
+}, {passive:true});
+</script>
+</body>
+</html>
