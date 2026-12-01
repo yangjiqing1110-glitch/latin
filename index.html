@@ -76,6 +76,11 @@
   .word{font-family:var(--serif);font-size:clamp(27px,4.6vw,48px);line-height:1.15;letter-spacing:.3px;
     overflow-wrap:anywhere;max-width:100%}
   .word.zh{font-family:inherit;font-weight:700;font-size:clamp(24px,3.8vw,38px)}
+  /* 英文当主角：比拉丁略小，但远大于中文 */
+  .word.en{font-family:var(--serif);font-size:clamp(23px,3.8vw,40px);line-height:1.22}
+  .word.en.long{font-size:clamp(19px,2.9vw,30px);line-height:1.3}
+  .sub{margin-top:14px;font-size:clamp(15px,1.7vw,17.5px);color:var(--muted);max-width:46ch;line-height:1.5}
+  .sub.zh-sub{font-family:inherit;letter-spacing:.2px}
   .en{margin-top:12px;font-size:clamp(15px,1.9vw,19px);color:var(--muted);max-width:44ch;line-height:1.45}
   .note{margin-top:16px;font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px;max-width:52ch;line-height:1.5}
   .hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:11.5px;color:var(--muted);opacity:.75}
@@ -168,7 +173,7 @@
           <span class="gchip" id="frontGroup"></span>
           <span class="flag" id="frontFlag"></span>
           <div class="word" id="frontWord"></div>
-          <div class="en" id="frontEn"></div>
+          <div class="sub" id="frontSub"></div>
           <span class="said" id="frontSaid"></span>
           <div class="hint">点卡片 / 空格 翻面</div>
         </div>
@@ -176,7 +181,7 @@
           <span class="gchip" id="backGroup"></span>
           <span class="flag" id="backFlag"></span>
           <div class="word" id="backWord"></div>
-          <div class="en" id="backEn"></div>
+          <div class="sub" id="backSub"></div>
           <div class="note" id="backNote" hidden></div>
           <span class="said" id="backSaid"></span>
           <div class="hint">再点一次 回到正面</div>
@@ -324,6 +329,16 @@ function rebuildPool(){
 
 function current(){ return state.pool[state.pos]; }
 
+/* 大字号文字：'la' 拉丁 / 'en' 英文（长句自动降一档） */
+function setBig(el, text, kind){
+  el.textContent = text || '';
+  el.className = 'word ' + kind + (kind === 'en' && (text || '').length > 26 ? ' long' : '');
+}
+function setSub(el, text, isZh){
+  el.textContent = text || '';
+  el.className = 'sub' + (isZh ? ' zh-sub' : '');
+}
+
 /* ---------- render ---------- */
 function renderDecks(){
   const wrap = $('decks');
@@ -362,11 +377,11 @@ function render(){
   $('scope').textContent = state.group ? '· ' + state.group : '';
 
   if(!c){
-    $('frontWord').textContent = '没有卡片';
-    $('frontEn').textContent = state.onlyNew ? '这个范围里已经全部掌握了 🎉' : '请选择至少一个词库';
+    setBig($('frontWord'), '没有卡片', 'la');
+    $('frontSub').textContent = state.onlyNew ? '这个范围里已经全部掌握了 🎉' : '请选择至少一个词库';
     $('frontGroup').textContent = '';
     $('backWord').textContent = '';
-    $('backEn').textContent = '';
+    $('backSub').textContent = '';
     $('backNote').hidden = true;
     return;
   }
@@ -375,22 +390,17 @@ function render(){
   const flag = isKnown(c) ? '✓ 已掌握' : '● 未掌握';
   const flagCls = isKnown(c) ? 'flag y' : 'flag n';
 
+  /* 正面拉丁 → 背面中文+英文；互换后正面英文(大)+中文(小) → 背面拉丁 */
   if(state.swap){
-    $('frontWord').textContent = c.zh;
-    $('frontWord').className = 'word zh';
-    $('frontEn').textContent = c.en;
-    $('backWord').textContent = c.la;
-    $('backWord').className = 'word';
-    $('backEn').textContent = c.en;
-    $('backGroup').textContent = fGroup;
+    setBig($('frontWord'), c.en, 'en');
+    setSub($('frontSub'), c.zh, true);
+    setBig($('backWord'), c.la, 'la');
+    $('backSub').textContent = '';
   }else{
-    $('frontWord').textContent = c.la;
-    $('frontWord').className = 'word';
-    $('frontEn').textContent = '';
-    $('backWord').textContent = c.zh;
-    $('backWord').className = 'word zh';
-    $('backEn').textContent = c.en;
-    $('backGroup').textContent = fGroup;
+    setBig($('frontWord'), c.la, 'la');
+    $('frontSub').textContent = '';
+    setBig($('backWord'), c.en, 'en');
+    setSub($('backSub'), c.zh, true);
   }
   $('frontGroup').textContent = fGroup;
   $('backNote').hidden = !c.note;
@@ -469,7 +479,7 @@ syncSwapButton();
 rebuildPool();
 
 function syncSwapButton(){
-  $('btnSwap').textContent = state.swap ? '⇄ 正面：中文 + 英文' : '⇄ 正面：拉丁';
+  $('btnSwap').textContent = state.swap ? '⇄ 正面：英文＋中文' : '⇄ 正面：拉丁';
   $('btnSwap').classList.toggle('on', state.swap);
   $('btnShuffle').classList.toggle('on', state.shuffle);
 }
@@ -485,7 +495,7 @@ $('card').onclick = flip;
 
 $('btnSwap').onclick = ()=>{
   state.swap = !state.swap;
-  $('btnSwap').textContent = state.swap ? '⇄ 正面：中文 + 英文' : '⇄ 正面：拉丁';
+  $('btnSwap').textContent = state.swap ? '⇄ 正面：英文＋中文' : '⇄ 正面：拉丁';
   $('btnSwap').classList.toggle('on', state.swap);
   save(); render();
 };$('btnShuffle').onclick = ()=>{
